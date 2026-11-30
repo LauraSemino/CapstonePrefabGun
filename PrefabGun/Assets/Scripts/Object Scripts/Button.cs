@@ -6,14 +6,14 @@ public class PressButton : MonoBehaviour
 {
     public LayerMask pressLayers = ~0;
     public float connectRange = 8f;
-    public LineRenderer line;
+    public LineRenderer linePrefab;
+    List<LineRenderer> connectionLines = new List<LineRenderer>();
     public int frequency;
     public Transform pressurePlate;
     public float pressDepth;
     public float pressSpeed;
     public float releaseDelay = 0.15f;
     float releaseTimer;
-
 
     Vector3 pressPos;
     Vector3 unpressPos;
@@ -25,8 +25,6 @@ public class PressButton : MonoBehaviour
 
     void Awake()
     {
-        line.positionCount = 0;
-
         unpressPos = pressurePlate.localPosition;
         pressPos = unpressPos + Vector3.down * pressDepth;
     }
@@ -95,8 +93,6 @@ public class PressButton : MonoBehaviour
         }
     }
 
-
-
     int FindDoors()
     {
         nearbyDoors.Clear();
@@ -111,19 +107,35 @@ public class PressButton : MonoBehaviour
         return nearbyDoors.Count;
     }
 
+
     public int RefreshConnections()
     {
         int count = FindDoors();
 
-        line.positionCount = count * 2;
+        while (connectionLines.Count < count)
+        {
+            LineRenderer newLine = Instantiate(linePrefab, transform);
+            newLine.positionCount = 2;
+            connectionLines.Add(newLine);
+        }
+
+        while (connectionLines.Count > count)
+        {
+            int lastIndex = connectionLines.Count - 1;
+
+            Destroy(connectionLines[lastIndex].gameObject);
+            connectionLines.RemoveAt(lastIndex);
+        }
+
         for (int i = 0; i < count; i++)
         {
-            line.SetPosition(i * 2, transform.position + Vector3.up * 0.1f);
-            line.SetPosition(i * 2 + 1, nearbyDoors[i].transform.position);
+            connectionLines[i].SetPosition(0, transform.position + Vector3.up * 0.1f);
+            connectionLines[i].SetPosition(1, nearbyDoors[i].transform.position);
         }
 
         return count;
     }
+
 
     void ReleaseDoors()
     {
