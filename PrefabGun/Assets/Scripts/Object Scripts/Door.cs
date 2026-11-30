@@ -28,7 +28,7 @@ public class Door : MonoBehaviour
 
     void Update()
     {
-        Vector3 target = pressCount > 0 || open ? closedPos + (transform.up * openOffset) : closedPos;
+        Vector3 target = pressCount % 2 != 0 || open ? closedPos + (transform.up * openOffset) : closedPos;
         transform.localPosition = Vector3.MoveTowards(transform.localPosition, target, openSpeed * Time.deltaTime);
     }
 }
