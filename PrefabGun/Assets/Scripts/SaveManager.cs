@@ -92,7 +92,6 @@ public class SaveManager : MonoBehaviour
     void ApplyBudgetUpgrades()
     {
         BudgetChanger[] upgrades = FindObjectsByType<BudgetChanger>(FindObjectsSortMode.None);
-
         foreach (BudgetChanger upgrade in upgrades)
         {
             SaveID saveID = upgrade.GetComponent<SaveID>();
@@ -140,18 +139,7 @@ public class SaveManager : MonoBehaviour
         if (pg == null)
             return;
 
-        float budget = 5f;
-
-        foreach (BudgetChanger upgrade in FindObjectsByType<BudgetChanger>(FindObjectsSortMode.None))
-        {
-            SaveID saveID = upgrade.GetComponent<SaveID>();
-
-            if (saveID != null && data.budgetUpgrades.Contains(saveID.id))
-            {
-                budget += upgrade.setBudget;
-            }
-        }
-
+        float budget = 5 + data.budgetUpgrades.Count;
         pg.maxBudget = budget;
         pg.BuildBudgetLines();
         pg.UpdateBudgetUI();
