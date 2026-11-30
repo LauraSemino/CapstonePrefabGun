@@ -1,0 +1,84 @@
+{
+  "content": {
+    "hash": "1iq1jwn",
+    "project": "proj_zrmv7qy2",
+    "structureHash": "0x6p0li"
+  },
+  "locales": {
+    "default": "en",
+    "included": [
+      "en"
+    ]
+  },
+  "scenes": {
+    "scn_jpu6oywa": {
+      "blocks": [
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "id": "T_zmovfpbp",
+                  "kind": "text"
+                },
+                {
+                  "id": "L_6zb8hrfz",
+                  "kind": "text"
+                },
+                {
+                  "id": "L_s63alwwv",
+                  "kind": "text"
+                },
+                {
+                  "id": "L_p4earqq5",
+                  "kind": "text"
+                },
+                {
+                  "id": "L_327reg98",
+                  "kind": "text"
+                },
+                {
+                  "id": "L_lbe063y1",
+                  "kind": "text"
+                },
+                {
+                  "id": "L_ng6kqhmv",
+                  "kind": "text"
+                }
+              ],
+              "id": "sn_59x4y7m8",
+              "jump": {
+                "to": "END"
+              },
+              "type": "snippet"
+            }
+          ],
+          "gameId": "main",
+          "id": "blk_tqen3coz",
+          "name": "Main",
+          "type": "block"
+        }
+      ],
+      "gameId": "start",
+      "id": "scn_jpu6oywa",
+      "name": "Test",
+      "type": "scene"
+    }
+  },
+  "schema": "patter/bundle@0",
+  "start": {
+    "scene": "scn_jpu6oywa"
+  },
+  "strings": {
+    "en": {
+      "L_327reg98": "Do not FUCK with me",
+      "L_6zb8hrfz": "I'm evil Mr. Go",
+      "L_lbe063y1": "I will end your family",
+      "L_ng6kqhmv": "Yay",
+      "L_p4earqq5": "I am malicious again",
+      "L_s63alwwv": "I do evil things",
+      "T_zmovfpbp": "I'm going to kill a dog"
+    }
+  },
+  "voiced": true
+}

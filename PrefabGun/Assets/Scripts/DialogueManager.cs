@@ -7,9 +7,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class DialogueController : MonoBehaviour
+public class DialogueManager : MonoBehaviour
 {
-    public static DialogueController Instance { get; private set; }
+    public static DialogueManager Instance { get; private set; }
 
     public GameObject diaPanel;
     public TMP_Text diaText;
