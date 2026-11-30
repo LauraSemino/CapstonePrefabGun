@@ -1,0 +1,20 @@
+{
+  "name": "Patterplay.Runtime.Json",
+  "rootNamespace": "Patterkit.Patterplay",
+  "references": [
+    "Patterplay.Runtime",
+    "Patterplay.Expr",
+    "StoryletEngine.Expr"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}
