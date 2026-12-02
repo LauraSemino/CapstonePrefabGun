@@ -1,7 +1,8 @@
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
-using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class SaveManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class SaveManager : MonoBehaviour
 
     SaveData data = new SaveData();
     string savePath;
+    private int id;
 
     void Awake()
     {
@@ -65,6 +67,30 @@ public class SaveManager : MonoBehaviour
 
             if (data.scannedObjects == null)
                 data.scannedObjects = new List<string>();
+
+            Time.timeScale = 1f; 
+        }
+    }
+
+    public void SaveLevel(int id)
+    {
+      data.currLevel = id;
+        SaveGame();
+    }
+
+    public void LoadLevel()
+    {
+        id = data.currLevel;
+        Debug.Log(id);
+        if (id >= 1)
+        {
+            SceneManager.LoadSceneAsync(id, LoadSceneMode.Single);
+            LoadGame();
+        }
+        else
+        {
+            SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
+            LoadGame();
         }
     }
 
