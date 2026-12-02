@@ -1,5 +1,7 @@
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 
 public class PauseMenu : MonoBehaviour
@@ -45,6 +47,11 @@ public class PauseMenu : MonoBehaviour
         Cursor.visible = true;
     }
 
+    public void StartGame()
+    {
+        SaveManager.Instance.LoadLevel();
+    }
+
 
     public void ContinueGame()
     {
@@ -83,5 +90,10 @@ public class PauseMenu : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    public void OpenMenu()
+    {
+        SceneManager.LoadScene("MenuScene");
     }
 }

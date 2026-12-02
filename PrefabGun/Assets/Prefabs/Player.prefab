@@ -3607,9 +3607,17 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 720243686679545433, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenMenu
+      objectReference: {fileID: 0}
     - target: {fileID: 4018923172881396253, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_Name
       value: PauseMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480881896261401071, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BackToPause
       objectReference: {fileID: 0}
     - target: {fileID: 6700151138571789151, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_AnchorMax.y
