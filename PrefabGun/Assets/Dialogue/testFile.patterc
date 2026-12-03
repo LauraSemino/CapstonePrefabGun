@@ -1,0 +1,386 @@
+{
+  "cast": [
+    {
+      "name": "MR GO:"
+    },
+    {
+      "name": "TEXT PROMPT:"
+    }
+  ],
+  "content": {
+    "hash": "1yei3dj",
+    "project": "proj_u5p7p1dm",
+    "structureHash": "1wgyinz"
+  },
+  "gameDataFields": {
+    "gameEvent": [
+      {
+        "default": false,
+        "name": "showChoices",
+        "type": "boolean"
+      }
+    ]
+  },
+  "locales": {
+    "default": "en",
+    "included": [
+      "en"
+    ]
+  },
+  "properties": [
+    {
+      "default": false,
+      "name": "knowshowtoswitch",
+      "type": "boolean"
+    },
+    {
+      "default": false,
+      "name": "triedtosayno",
+      "type": "boolean"
+    }
+  ],
+  "scenes": {
+    "scn_afbpj0e6": {
+      "blocks": [
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "TEXT PROMPT:",
+                  "id": "L_0wbzvjio",
+                  "kind": "line"
+                },
+                {
+                  "gameData": {
+                    "showChoices": true
+                  },
+                  "id": "A_j4wjvzcc",
+                  "kind": "gameEvent"
+                }
+              ],
+              "id": "sn_l8twothw",
+              "jump": {
+                "to": "blk_aqw4bq2l"
+              },
+              "type": "snippet"
+            }
+          ],
+          "gameId": "intro-popup",
+          "id": "blk_ygombgdd",
+          "name": "Intro popup",
+          "padAfterDefault": 0.7,
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "action": true,
+                  "id": "L_24wmtk7m",
+                  "kind": "text"
+                },
+                {
+                  "id": "A_ca5rp1fv",
+                  "kind": "gameEvent"
+                }
+              ],
+              "id": "sn_lalrzjit",
+              "type": "snippet"
+            },
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_owhu03i9",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_vgioq0sz",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "mr-go-first-appearance",
+          "id": "blk_aqw4bq2l",
+          "name": "Mr Go First Appearance",
+          "padAfterDefault": 0.6,
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_8gj3h6j5",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_si8vwnq3",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "movement-jump-tutorial",
+          "id": "blk_r87cwrer",
+          "name": "Movement/jump tutorial",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_52lyfliy",
+                  "kind": "line"
+                },
+                {
+                  "action": true,
+                  "id": "L_1kpw7u1s",
+                  "kind": "text"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_9w5sbq2o",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_m3g6hvvl",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "pickup-prefab-tool",
+          "id": "blk_zpcos4qf",
+          "name": "Pickup Prefab Tool",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_4dkcmchk",
+                  "kind": "line"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_tn4pjrb8",
+                  "kind": "line"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_htkb9awl",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_jxgt0sdy",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "prefab-tool-tutorial",
+          "id": "blk_gfibkstu",
+          "name": "Prefab tool tutorial",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "direction": "Yellow Light",
+                  "id": "L_nvurgzwv",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_x7fvu856",
+              "type": "snippet"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "beats": [
+                        {
+                          "action": true,
+                          "id": "L_1hj5rl4h",
+                          "kind": "text"
+                        }
+                      ],
+                      "id": "sn_ja3ddouh",
+                      "jump": {
+                        "to": "blk_z19ke268"
+                      },
+                      "type": "snippet"
+                    }
+                  ],
+                  "id": "opt_j21u71z2",
+                  "prompt": {
+                    "id": "L_wsxd4cs2",
+                    "kind": "text"
+                  },
+                  "type": "group"
+                },
+                {
+                  "children": [
+                    {
+                      "id": "sn_4ld3fhhb",
+                      "jump": {
+                        "to": "blk_z19ke268"
+                      },
+                      "type": "snippet"
+                    }
+                  ],
+                  "id": "opt_6uameh71",
+                  "prompt": {
+                    "id": "L_3vehabfn",
+                    "kind": "text"
+                  },
+                  "type": "group"
+                }
+              ],
+              "id": "g_8yr40n1v",
+              "selector": "choice",
+              "type": "group"
+            }
+          ],
+          "gameId": "second-prefab",
+          "id": "blk_lfot1vuh",
+          "name": "Second Prefab",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_ltc4sa1c",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_qoejauh0",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "switching-prefabs-tutorial",
+          "id": "blk_z19ke268",
+          "name": "Switching Prefabs Tutorial",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "action": true,
+                  "id": "L_zawvjmjs",
+                  "kind": "text"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_34yhtopw",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_ia3s7rf2",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "placement-distance-tutorial",
+          "id": "blk_yrasxknx",
+          "name": "Placement Distance Tutorial",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "direction": "Red Light",
+                  "id": "L_loa6ek7e",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_04v6jmue",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "large-room-dialogue",
+          "id": "blk_8lbjoh1v",
+          "name": "Large room dialogue",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "direction": "Green Light",
+                  "id": "L_2ke6a3d1",
+                  "kind": "line"
+                },
+                {
+                  "action": true,
+                  "id": "L_rvu4j27w",
+                  "kind": "text"
+                }
+              ],
+              "id": "sn_hkat5mtw",
+              "type": "snippet"
+            },
+            {
+              "id": "sn_mnh5048m",
+              "jump": {
+                "to": "END"
+              },
+              "type": "snippet"
+            }
+          ],
+          "gameId": "level-1-sendoff",
+          "id": "blk_512fgk27",
+          "name": "Level 1 Sendoff",
+          "type": "block"
+        }
+      ],
+      "gameId": "level-1",
+      "id": "scn_afbpj0e6",
+      "name": "Level 1",
+      "type": "scene"
+    }
+  },
+  "schema": "patter/bundle@0",
+  "start": {
+    "scene": "scn_afbpj0e6"
+  },
+  "strings": {
+    "en": {
+      "L_0wbzvjio": "\"It looks like you're trying to get started as a new employee. Would you like me to help you with that?\"",
+      "L_1hj5rl4h": "If the player hovers over \"Yes\" as an option, the text will change to \"No\" under the cursor. Clicking either option will prompt Mister Go to launch into an explanation:",
+      "L_1kpw7u1s": "Mr. Go squeezes against the screen's viewport until he eventually pushes all the way through the screen and back out into the physical world, where he was the first time the player encountered him.",
+      "L_24wmtk7m": "Without giving the player time to make a choice nor a button prompt to actually select either option, the \"Yes\" text highlights itself twice as if it were clicked, and Mister Go pops out from behind the notification box.",
+      "L_2ke6a3d1": "Keep using the prefab tool to design interesting levels, and be sure to show your supervisor when you're done to mark off your story points!",
+      "L_34yhtopw": "Scrolling on your scroll wheel while in placement mode instead increases or decreases the prefab's distance from you!",
+      "L_3vehabfn": "No",
+      "L_4dkcmchk": "Using the prefab tool is easy: Just point it at an object and left click to make a prefab of that object.",
+      "L_52lyfliy": "You found the prefab tool! This is your best friend as a junior developer.",
+      "L_8gj3h6j5": "As a junior game dev, I’m sure you don’t need to be told that you navigate this world using WASD to move and Spacebar to jump. Take a look around with the Mouse too!",
+      "L_9w5sbq2o": "We created the tool to help you newbies learn how level development works without needing to know the ins and outs of our proprietary coding language.",
+      "L_htkb9awl": "Just remember: you can't spawn a prefab inside level geometry, or inside your own character model.",
+      "L_loa6ek7e": "While holding down right click, try holding down left click too! Holding down both buttons at the same time lets you rotate the prefab in any direction by simply moving your mouse around!",
+      "L_ltc4sa1c": "When you have multiple prefabs in your tool's memory, you can cycle between them by scrolling up or down on your scroll wheel.",
+      "L_nvurgzwv": "Woah, hold on there, buddy! You just scanned a second object. Do you even know how to switch between your prefabs?",
+      "L_owhu03i9": "Welcome, new developer, to Studio Trigon! We’re currently developing _____, an ambitious adventure platformer that should rival anything the big guys are making!",
+      "L_rvu4j27w": "Mr. Go then shrinks into a blip on the screen and isn't seen again until level 2. ",
+      "L_tn4pjrb8": "Hold down right click to project a new prefab in front of you, and release to instantiate that object, making an exact* copy that you can use however you want!",
+      "L_wsxd4cs2": "Yes",
+      "L_zawvjmjs": "Mr. Go wanders back on screen."
+    }
+  },
+  "voiced": true
+}

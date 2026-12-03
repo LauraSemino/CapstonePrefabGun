@@ -2442,6 +2442,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0.054998398
       objectReference: {fileID: 0}
+    - target: {fileID: 5528755744381926925, guid: 9fdc5f4d64f814e419f12cbf827de7ff, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5643591006055324216, guid: 9fdc5f4d64f814e419f12cbf827de7ff, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2517,6 +2521,10 @@ PrefabInstance:
     - target: {fileID: 7676928430065731000, guid: 9fdc5f4d64f814e419f12cbf827de7ff, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8441078750377880072, guid: 9fdc5f4d64f814e419f12cbf827de7ff, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2906,7 +2914,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80d560b76a16eb4429c4b7247f928bf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
-  dialogueBundle: {fileID: -7145371444118481695, guid: 614e8cdce6e8c2f46ab1b63e8c858567, type: 3}
+  dialogueBundle: {fileID: -7145371444118481695, guid: 1e46ffdb5b70f3947a9558a60cd0ca63, type: 3}
+  startingScene: level-1
+  startingBlock: intro-popup
   activated: 0
   inRange: 0
 --- !u!23 &1151381128
