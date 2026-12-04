@@ -217,6 +217,7 @@ public class PrefabGun : MonoBehaviour
     public void OnLeftClick(InputAction.CallbackContext context)
     {
         if (!hasGun) return;
+        if (Time.timeScale == 0) return;
         if (DeleteMenuManager.IsOpen) return;
 
         if (context.started)
@@ -245,6 +246,7 @@ public class PrefabGun : MonoBehaviour
     //placing
     public void OnRightClick(InputAction.CallbackContext context)
     {
+        if (Time.timeScale == 0) return;
         if (!hasGun) { return; }
         if (context.started && DeleteMenuManager.IsOpen) return;
         if (context.started)
@@ -259,6 +261,7 @@ public class PrefabGun : MonoBehaviour
 
     public void RotateWithMouse(Vector2 mouseDelta)
     {
+        if (Time.timeScale == 0) return;
         if (!isPlaceMode || !rotateMode) return;
 
         Quaternion horizontalRotation = Quaternion.AngleAxis(-mouseDelta.x * mouseRotationSensitivity, Vector3.up);
@@ -274,6 +277,7 @@ public class PrefabGun : MonoBehaviour
     // Object scanning
     public void ScanObject()
     {
+        if (Time.timeScale == 0) return;
         // Cast and find hit
         LayerMask grabObjectsLayer = LayerMask.GetMask("Prefab");
         RaycastHit hit;
@@ -299,6 +303,7 @@ public class PrefabGun : MonoBehaviour
     // Start the object placement process
     public void StartPlace()
     {
+        if (Time.timeScale == 0) return;
         if (timer < placeCooldown) return;
         if (savedObjects.Count == 0) return;
         if (isPlaceMode) return;
@@ -329,6 +334,7 @@ public class PrefabGun : MonoBehaviour
 
     public void OnScrollWheel(InputAction.CallbackContext context)
     {
+        if (Time.timeScale == 0) return;
         if (!context.performed) return;
         if (!hasGun || isPlaceMode || DeleteMenuManager.IsOpen) return;
 
@@ -347,7 +353,7 @@ public class PrefabGun : MonoBehaviour
 
     // Place down object
     public void ConfirmPlace()
-    {
+    { 
         if (!isPlaceMode || toPlace == null) return;
         if (!placementValid)
         {
@@ -413,6 +419,10 @@ public class PrefabGun : MonoBehaviour
     // Update the placement of the object to be placed
     public void UpdatePlacement()
     {
+        if (Time.timeScale == 0)
+        {
+            CancelPlace();
+        };
         if (toPlace == null)
             return;
         // LERPINGGGGGGG lerp the distance
@@ -625,6 +635,7 @@ public class PrefabGun : MonoBehaviour
     // Goes to the next object
     public void NextObject()
     {
+        if (Time.timeScale == 0) return;
         if (savedObjects.Count == 0)
             return;
         curObjIndex++;
@@ -641,6 +652,7 @@ public class PrefabGun : MonoBehaviour
     // Goes to the previous object
     public void PreviousObject()
     {
+        if (Time.timeScale == 0) return;
         if (savedObjects.Count == 0)
             return;
         curObjIndex--;
@@ -657,6 +669,7 @@ public class PrefabGun : MonoBehaviour
     // Move objects pre-place with mouse wheel
     public void OnPushPullObject(InputAction.CallbackContext context)
     {
+        if (Time.timeScale == 0) return;
         if (!isPlaceMode && toPlace == null)
             return;
 
@@ -667,6 +680,7 @@ public class PrefabGun : MonoBehaviour
     // remove objects that player placed
     public void OnRemoveObject(InputAction.CallbackContext context)
     {
+        if (Time.timeScale == 0) return;
         if (!hasGun || !player.isGrounded) { return; }
         if (context.performed)
         {
