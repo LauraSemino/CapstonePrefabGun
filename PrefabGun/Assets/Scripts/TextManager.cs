@@ -33,7 +33,6 @@ public class TextManager : MonoBehaviour
     public IEnumerator TextFadeOut(float timeToFade)
     {        
         float timer = timeToFade;
-        //tryna make it fade out properly but it only instantly removes it currently
         while (timer > 0) 
         {      
             popUp.alpha = (timer/timeToFade);
