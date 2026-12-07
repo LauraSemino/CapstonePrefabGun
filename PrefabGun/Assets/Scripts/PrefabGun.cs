@@ -300,7 +300,7 @@ public class PrefabGun : MonoBehaviour
 
         if (objData.objData.id == 1)
         {
-            DialogueController.Instance.StartDia(dialogueBundle, "level-1", "intro-popup");
+            DialogueController.Instance.StartDia(dialogueBundle, "xp-hills", "second-prefab");
         }
     }
 

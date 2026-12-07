@@ -210,7 +210,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b009ee234719f0d42a0f2f6ddd8cae28, type: 2}
   - {fileID: 11400000, guid: fca438b62cc04da4398c4882972859c4, type: 2}
   - {fileID: 11400000, guid: 1e5b842b443fa574496f7fbf61e9d5e6, type: 2}
-  dialogueBundle: {fileID: -7145371444118481695, guid: 1e46ffdb5b70f3947a9558a60cd0ca63, type: 3}
+  dialogueBundle: {fileID: -7145371444118481695, guid: 614e8cdce6e8c2f46ab1b63e8c858567, type: 3}
 --- !u!114 &-7989786145367587007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4234,6 +4234,10 @@ PrefabInstance:
       propertyPath: diaPanel
       value: 
       objectReference: {fileID: 5133034370210070335}
+    - target: {fileID: 627949539763545599, guid: 8fea022c03f34ed44ae3fe8c90e758b2, type: 3}
+      propertyPath: typeySpeed
+      value: 0.03
+      objectReference: {fileID: 0}
     - target: {fileID: 627949539763545599, guid: 8fea022c03f34ed44ae3fe8c90e758b2, type: 3}
       propertyPath: choiceDelay
       value: 1

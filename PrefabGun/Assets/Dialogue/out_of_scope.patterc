@@ -8,9 +8,18 @@
     }
   ],
   "content": {
-    "hash": "0bb19iw",
+    "hash": "126otr8",
     "project": "proj_u5p7p1dm",
-    "structureHash": "1e563cu"
+    "structureHash": "0kzeqee"
+  },
+  "gameDataFields": {
+    "gameEvent": [
+      {
+        "default": false,
+        "name": "showChoices",
+        "type": "boolean"
+      }
+    ]
   },
   "locales": {
     "default": "en",
@@ -31,6 +40,32 @@
     }
   ],
   "scenes": {
+    "scn_1gy012nb": {
+      "blocks": [
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "id": "T_o8h6bdu9",
+                  "kind": "text"
+                }
+              ],
+              "id": "sn_vobh0s1s",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "main",
+          "id": "blk_ma6z3r7m",
+          "name": "Main",
+          "type": "block"
+        }
+      ],
+      "gameId": "sandy-desert",
+      "id": "scn_1gy012nb",
+      "name": "Sandy Desert",
+      "type": "scene"
+    },
     "scn_afbpj0e6": {
       "blocks": [
         {
@@ -47,45 +82,24 @@
               "type": "snippet"
             },
             {
-              "children": [
+              "beats": [
                 {
-                  "children": [
-                    {
-                      "id": "sn_25afc5ko",
-                      "jump": {
-                        "to": "blk_aqw4bq2l"
-                      },
-                      "type": "snippet"
-                    }
-                  ],
-                  "id": "opt_57q24167",
-                  "prompt": {
-                    "id": "L_ereze0gs",
-                    "kind": "text"
+                  "gameData": {
+                    "showChoices": true
                   },
-                  "type": "group"
-                },
-                {
-                  "children": [
-                    {
-                      "id": "sn_b79ve4i0",
-                      "jump": {
-                        "to": "blk_aqw4bq2l"
-                      },
-                      "type": "snippet"
-                    }
-                  ],
-                  "id": "opt_arofp2jl",
-                  "prompt": {
-                    "id": "L_vdk39z1s",
-                    "kind": "text"
-                  },
-                  "type": "group"
+                  "id": "A_h43x3sun",
+                  "kind": "gameEvent"
                 }
               ],
-              "id": "g_jvdygn4a",
-              "selector": "choice",
-              "type": "group"
+              "id": "sn_sacwv12t",
+              "type": "snippet"
+            },
+            {
+              "id": "sn_8kx0du98",
+              "jump": {
+                "to": "blk_aqw4bq2l"
+              },
+              "type": "snippet"
             }
           ],
           "gameId": "intro-popup",
@@ -95,17 +109,6 @@
         },
         {
           "children": [
-            {
-              "beats": [
-                {
-                  "action": true,
-                  "id": "L_24wmtk7m",
-                  "kind": "text"
-                }
-              ],
-              "id": "sn_lalrzjit",
-              "type": "snippet"
-            },
             {
               "beats": [
                 {
@@ -150,11 +153,6 @@
                   "character": "MR GO:",
                   "id": "L_52lyfliy",
                   "kind": "line"
-                },
-                {
-                  "action": true,
-                  "id": "L_1kpw7u1s",
-                  "kind": "text"
                 },
                 {
                   "character": "MR GO:",
@@ -215,52 +213,17 @@
               "type": "snippet"
             },
             {
-              "children": [
+              "beats": [
                 {
-                  "children": [
-                    {
-                      "beats": [
-                        {
-                          "action": true,
-                          "id": "L_1hj5rl4h",
-                          "kind": "text"
-                        }
-                      ],
-                      "id": "sn_ja3ddouh",
-                      "jump": {
-                        "to": "blk_z19ke268"
-                      },
-                      "type": "snippet"
-                    }
-                  ],
-                  "id": "opt_j21u71z2",
-                  "prompt": {
-                    "id": "L_wsxd4cs2",
-                    "kind": "text"
+                  "gameData": {
+                    "showChoices": true
                   },
-                  "type": "group"
-                },
-                {
-                  "children": [
-                    {
-                      "id": "sn_4ld3fhhb",
-                      "jump": {
-                        "to": "blk_z19ke268"
-                      },
-                      "type": "snippet"
-                    }
-                  ],
-                  "id": "opt_6uameh71",
-                  "prompt": {
-                    "id": "L_3vehabfn",
-                    "kind": "text"
-                  },
-                  "type": "group"
+                  "id": "A_2hb8v52v",
+                  "kind": "gameEvent"
                 }
               ],
-              "id": "g_8yr40n1v",
-              "selector": "choice",
-              "type": "group"
+              "id": "sn_o7qh7kb5",
+              "type": "snippet"
             }
           ],
           "gameId": "second-prefab",
@@ -364,9 +327,9 @@
           "type": "block"
         }
       ],
-      "gameId": "level-1",
+      "gameId": "xp-hills",
       "id": "scn_afbpj0e6",
-      "name": "Level 1",
+      "name": "XP Hills",
       "type": "scene"
     }
   },
@@ -377,17 +340,12 @@
   "strings": {
     "en": {
       "L_0wbzvjio": "\"It looks like you're trying to get started as a new employee. Would you like me to help you with that?\"",
-      "L_1hj5rl4h": "If the player hovers over \"Yes\" as an option, the text will change to \"No\" under the cursor. Clicking either option will prompt Mister Go to launch into an explanation:",
-      "L_1kpw7u1s": "Mr. Go squeezes against the screen's viewport until he eventually pushes all the way through the screen and back out into the physical world, where he was the first time the player encountered him.",
-      "L_24wmtk7m": "Without giving the player time to make a choice nor a button prompt to actually select either option, the \"Yes\" text highlights itself twice as if it were clicked, and Mister Go pops out from behind the notification box.",
       "L_2ke6a3d1": "Keep using the prefab tool to design interesting levels, and be sure to show your supervisor when you're done to mark off your story points!",
       "L_34yhtopw": "Scrolling on your scroll wheel while in placement mode instead increases or decreases the prefab's distance from you!",
-      "L_3vehabfn": "No",
       "L_4dkcmchk": "Using the prefab tool is easy: Just point it at an object and left click to make a prefab of that object.",
       "L_52lyfliy": "You found the prefab tool! This is your best friend as a junior developer.",
       "L_8gj3h6j5": "As a junior game dev, I’m sure you don’t need to be told that you navigate this world using WASD to move and Spacebar to jump. Take a look around with the Mouse too!",
       "L_9w5sbq2o": "We created the tool to help you newbies learn how level development works without needing to know the ins and outs of our proprietary coding language.",
-      "L_ereze0gs": "Yes",
       "L_htkb9awl": "Just remember: you can't spawn a prefab inside level geometry, or inside your own character model.",
       "L_loa6ek7e": "While holding down right click, try holding down left click too! Holding down both buttons at the same time lets you rotate the prefab in any direction by simply moving your mouse around!",
       "L_ltc4sa1c": "When you have multiple prefabs in your tool's memory, you can cycle between them by scrolling up or down on your scroll wheel.",
@@ -395,9 +353,8 @@
       "L_owhu03i9": "Welcome, new developer, to Studio Trigon! We’re currently developing _____, an ambitious adventure platformer that should rival anything the big guys are making!",
       "L_rvu4j27w": "Mr. Go then shrinks into a blip on the screen and isn't seen again until level 2. ",
       "L_tn4pjrb8": "Hold down right click to project a new prefab in front of you, and release to instantiate that object, making an exact* copy that you can use however you want!",
-      "L_vdk39z1s": "No",
-      "L_wsxd4cs2": "Yes",
-      "L_zawvjmjs": "Mr. Go wanders back on screen."
+      "L_zawvjmjs": "Mr. Go wanders back on screen.",
+      "T_o8h6bdu9": "A new scene."
     }
   },
   "voiced": true
