@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-
+using Patterkit.Patterplay;
 public class PrefabGun : MonoBehaviour
 {
     //0 is scan, 1 is create, 2 is delete
@@ -105,7 +105,9 @@ public class PrefabGun : MonoBehaviour
     Vector3 targetDoorPoint;
     bool doneBudgetTutorial;
     public GenericObject[] allObjects;
-
+    LayerMask grabObjectsLayer;
+    Collider previewColliders;
+    public PatterBundleAsset dialogueBundle;
     // Game default settings
     private void Awake()
     {
@@ -122,6 +124,7 @@ public class PrefabGun : MonoBehaviour
         if (budgetPreview != null) previewImage = budgetPreview.GetComponent<Image>();
         instance = this;
         UpdateDisplay();
+        grabObjectsLayer = LayerMask.GetMask("Prefab");
         player = GetComponentInParent<PlayerControl>();
         //eventually this is gonna need to be saved per file
         //hasGun = false;
@@ -133,62 +136,58 @@ public class PrefabGun : MonoBehaviour
     void Update()
     {
         if (isPlaceMode && toPlace != null)
-        {
             UpdatePlacement();
-        }
-        //prolly unoptimal cause its setting it every frame
-        prefabGunModel.SetActive(hasGun);
+
+        if (prefabGunModel.activeSelf != hasGun)
+            prefabGunModel.SetActive(hasGun);
 
         //display control arrows
-        if (savedObjects.Count > 1)
-        {
-            arrows.SetActive(true);
-        }
-        else { arrows.SetActive(false); }
+        bool showArrows = savedObjects.Count > 1;
+
+        if (arrows.activeSelf != showArrows)
+            arrows.SetActive(showArrows);
 
         if (!DeleteMenuManager.IsOpen)
         {
             //applies shaders //heavy on performance
             ObjectOutline hitOutline = null;
+            bool scanned = false;
 
             if (hasGun && !isPlaceMode)
             {
-                LayerMask grabObjectsLayer = LayerMask.GetMask("Prefab");
-
-                if (Physics.SphereCast(transform.position, 0.25f, transform.forward, out RaycastHit hit, 5f, grabObjectsLayer))
+                if (Physics.SphereCast(transform.position, 0.25f,
+                    transform.forward, out RaycastHit hit, 5f, grabObjectsLayer))
                 {
                     hitOutline = hit.collider.GetComponentInParent<ObjectOutline>();
-
                     ObjectData hitData = hit.collider.GetComponentInParent<ObjectData>();
 
                     if (hitData != null && hitData.objData != null && hitOutline != null)
                     {
-                        alreadyScanned = savedIDs.Contains(hitData.objData.id);
-                        hitOutline.SetFlashing(!alreadyScanned);
-                    }
-                    else
-                    {
-                        alreadyScanned = false;
+                        scanned = savedIDs.Contains(hitData.objData.id);
+                        hitOutline.SetFlashing(!scanned);
                     }
                 }
             }
 
-            if (currentOutlined != hitOutline || currentScanned != alreadyScanned)
+            alreadyScanned = scanned;
+
+            if (currentOutlined != hitOutline || currentScanned != scanned)
             {
                 if (currentOutlined != null && currentOutlined != hitOutline)
                     currentOutlined.SetOutline(false);
 
                 currentOutlined = hitOutline;
-                currentScanned = alreadyScanned;
+                currentScanned = scanned;
 
                 if (currentOutlined != null)
-                    currentOutlined.SetOutline(true, false, alreadyScanned ? scannedOutlineMat : null);
+                    currentOutlined.SetOutline(true, false, scanned ? scannedOutlineMat : null);
             }
         }
 
         UpdateCostPreview();
         timer += Time.deltaTime;
     }
+
 
     void ClearAimOutline()
     {
@@ -298,6 +297,11 @@ public class PrefabGun : MonoBehaviour
         savedObjects.Add(objData.objData);
         SaveManager.Instance.AddScannedObject(objData.objData.id);
         UpdateDisplay();
+
+        if (objData.objData.id == 1)
+        {
+            DialogueController.Instance.StartDia(dialogueBundle, "level-1", "intro-popup");
+        }
     }
 
     // Start the object placement process
