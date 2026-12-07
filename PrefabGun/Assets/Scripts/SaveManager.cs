@@ -89,7 +89,7 @@ public class SaveManager : MonoBehaviour
         }
         else
         {
-            SceneManager.LoadSceneAsync(0, LoadSceneMode.Single);
+            SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
             LoadGame();
         }
     }
