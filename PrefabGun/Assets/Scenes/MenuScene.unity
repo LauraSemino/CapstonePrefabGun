@@ -155,7 +155,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -150}
+  m_AnchoredPosition: {x: 0, y: -142.2}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &70506090
@@ -197,7 +197,7 @@ GameObject:
   - component: {fileID: 211816346}
   - component: {fileID: 211816345}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: OptionsButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -542,6 +542,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1496197583}
     m_Modifications:
     - target: {fileID: 191568644549629005, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
+      propertyPath: inMain
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 191568644549629005, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: pausePanel
       value: 
       objectReference: {fileID: 1303438772}
@@ -619,15 +623,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9165235355718313037, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.83625
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9165235355718313037, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.83625
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9165235355718313037, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.83625
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9165235355718313037, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -659,11 +663,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9165235355718313037, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 734.5
+      value: 399
       objectReference: {fileID: 0}
     - target: {fileID: 9165235355718313037, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 358
+      value: 195
       objectReference: {fileID: 0}
     - target: {fileID: 9165235355718313037, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -696,7 +700,7 @@ GameObject:
   - component: {fileID: 730398756}
   - component: {fileID: 730398755}
   m_Layer: 5
-  m_Name: Button
+  m_Name: PlayGameButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -965,7 +969,7 @@ GameObject:
   - component: {fileID: 1303438774}
   - component: {fileID: 1303438773}
   m_Layer: 5
-  m_Name: Panel (1)
+  m_Name: PausePlaceholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1016,17 +1020,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1303438772}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.83625, y: 1.83625, z: 1.83625}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1496197583}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 400.00003, y: 194.96259}
+  m_SizeDelta: {x: 800, y: 389.92514}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1386254222
 GameObject:
@@ -1041,7 +1045,7 @@ GameObject:
   - component: {fileID: 1386254225}
   - component: {fileID: 1386254224}
   m_Layer: 5
-  m_Name: Button (2)
+  m_Name: QuitButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1189,7 +1193,7 @@ GameObject:
   - component: {fileID: 1474774588}
   - component: {fileID: 1474774587}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: MenuBG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1348,7 +1352,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1474774586}
-  - {fileID: 1303438775}
   - {fileID: 2039674328}
   - {fileID: 70506089}
   - {fileID: 1436637420}
@@ -1520,7 +1523,7 @@ GameObject:
   - component: {fileID: 2039674330}
   - component: {fileID: 2039674329}
   m_Layer: 5
-  m_Name: Image
+  m_Name: MenuLogo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1727,3 +1730,4 @@ SceneRoots:
   - {fileID: 1092558704}
   - {fileID: 1496197583}
   - {fileID: 443337534}
+  - {fileID: 1303438775}

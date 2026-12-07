@@ -10,6 +10,7 @@ public class PauseMenu : MonoBehaviour
     public GameObject optionsPanel;
     bool isPaused;
     public bool canPause = true;
+    public bool inMain;
     void Start()
     {
         pausePanel.SetActive(false);
@@ -19,6 +20,11 @@ public class PauseMenu : MonoBehaviour
     void Awake()
     {
         instance = this;
+        if (inMain)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+    }
     }
 
 
@@ -46,7 +52,7 @@ public class PauseMenu : MonoBehaviour
 
     public void PauseGame()
     {
-        if (!canPause) return;
+        if (!canPause && !inMain) return;
         isPaused = true;
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
