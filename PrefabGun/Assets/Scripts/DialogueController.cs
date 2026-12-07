@@ -1,9 +1,10 @@
 
+using Newtonsoft.Json.Linq;
+using Patterkit.Patterplay;
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
-using Patterkit.Patterplay;
-using Newtonsoft.Json.Linq;
 using UnityEngine.UI;
 
 public class DialogueController : MonoBehaviour
@@ -23,11 +24,16 @@ public class DialogueController : MonoBehaviour
 
     private PatterRunner currRunner;
     private bool isTyping;
+    public RectTransform characterImage;
+    private Vector2 characterEndPos;
+    private bool hasAnimated;
+
 
     private void Awake()
     {
         Instance = this;
         diaPanel.SetActive(false);
+        characterEndPos = characterImage.anchoredPosition;
     }
 
     public void StartDia(PatterBundleAsset bundle, string scene, string block)
@@ -98,11 +104,41 @@ public class DialogueController : MonoBehaviour
                 button.image.color = ogColor;
 
                 showChoices.SetActive(false);
-                mrGo.SetActive(true);
+                if (!hasAnimated)
+                {
+                    hasAnimated = true;
+                    StartCoroutine(AnimateCharacter());
+                }
             }
         }
 
         currRunner.Next();
+    }
+
+    IEnumerator AnimateCharacter()
+    {
+        characterImage.gameObject.SetActive(true);
+
+        Vector2 startPos = characterEndPos + new Vector2(-6, 2);
+        characterImage.anchoredPosition = startPos;
+        characterImage.localScale = Vector3.one * 0.6f;
+
+        float timeddd = 0;
+
+        while (timeddd < 1)
+        {
+            timeddd += Time.deltaTime;
+
+            float goingSmooooth = 1 - Mathf.Pow(1 - Mathf.Clamp01(timeddd), 3);
+
+            characterImage.anchoredPosition = Vector2.Lerp(startPos, characterEndPos, goingSmooooth);
+            characterImage.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, goingSmooooth);
+
+            yield return null;
+        }
+
+        characterImage.anchoredPosition = characterEndPos;
+        characterImage.localScale = Vector3.one;
     }
 
 

@@ -765,11 +765,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 245214899334307709}
+  m_Father: {fileID: 1879266116543461238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 6.2599983, y: -2.83}
+  m_AnchoredPosition: {x: 9.099997, y: 3.9299989}
   m_SizeDelta: {x: 4, y: 8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5481936160423023385
@@ -2339,6 +2339,43 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &5133034370210070335
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1879266116543461238}
+  m_Layer: 8
+  m_Name: Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1879266116543461238
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5133034370210070335}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3731333725276767606}
+  - {fileID: 245214899334307709}
+  m_Father: {fileID: 54909481089976578}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5722847433851588902
 GameObject:
   m_ObjectHideFlags: 0
@@ -3180,9 +3217,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 310779274979128079}
-  - {fileID: 3731333725276767606}
   - {fileID: 4181066922017695430}
-  m_Father: {fileID: 54909481089976578}
+  m_Father: {fileID: 1879266116543461238}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3790,7 +3826,7 @@ RectTransform:
   m_LocalScale: {x: 0.025, y: 0.025, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 245214899334307709}
+  - {fileID: 1879266116543461238}
   m_Father: {fileID: 3141674384931724114}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4196,7 +4232,7 @@ PrefabInstance:
     - target: {fileID: 627949539763545599, guid: 8fea022c03f34ed44ae3fe8c90e758b2, type: 3}
       propertyPath: diaPanel
       value: 
-      objectReference: {fileID: 6589030651010536551}
+      objectReference: {fileID: 5133034370210070335}
     - target: {fileID: 627949539763545599, guid: 8fea022c03f34ed44ae3fe8c90e758b2, type: 3}
       propertyPath: choiceDelay
       value: 1
@@ -4209,6 +4245,10 @@ PrefabInstance:
       propertyPath: objectToShow
       value: 
       objectReference: {fileID: 1595541958648771571}
+    - target: {fileID: 627949539763545599, guid: 8fea022c03f34ed44ae3fe8c90e758b2, type: 3}
+      propertyPath: characterImage
+      value: 
+      objectReference: {fileID: 3731333725276767606}
     - target: {fileID: 627949539763545599, guid: 8fea022c03f34ed44ae3fe8c90e758b2, type: 3}
       propertyPath: choiceButtons.Array.size
       value: 2
