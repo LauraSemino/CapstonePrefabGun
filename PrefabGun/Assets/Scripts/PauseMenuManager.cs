@@ -5,13 +5,20 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
+    public static PauseMenu instance;
     public GameObject pausePanel;
     public GameObject optionsPanel;
     bool isPaused;
+    public bool canPause = true;
     void Start()
     {
         pausePanel.SetActive(false);
         optionsPanel.SetActive(false);
+    }
+
+    void Awake()
+    {
+        instance = this;
     }
 
 
@@ -39,6 +46,7 @@ public class PauseMenu : MonoBehaviour
 
     public void PauseGame()
     {
+        if (!canPause) return;
         isPaused = true;
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
