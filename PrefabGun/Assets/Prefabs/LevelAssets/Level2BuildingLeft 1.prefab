@@ -3802,6 +3802,7 @@ GameObject:
   - component: {fileID: 5159812090108330702}
   - component: {fileID: 177154647666912664}
   - component: {fileID: 4167669757972842070}
+  - component: {fileID: 5102553135376402740}
   m_Layer: 0
   m_Name: Base Build
   m_TagString: Untagged
@@ -3881,6 +3882,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5102553135376402740
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7660412706568485201}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8034421234708391115, guid: 990e83b263f2ad6428e0de3bcacea560, type: 3}
 --- !u!1 &7664105511822071028
 GameObject:
   m_ObjectHideFlags: 0
@@ -4250,6 +4273,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8107171281059685747}
+  - component: {fileID: 8039333625860220169}
   m_Layer: 0
   m_Name: Wood
   m_TagString: Untagged
@@ -4281,3 +4305,25 @@ Transform:
   - {fileID: 4684796055435586930}
   m_Father: {fileID: 3710239471024631170}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &8039333625860220169
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9182942076561843752}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
