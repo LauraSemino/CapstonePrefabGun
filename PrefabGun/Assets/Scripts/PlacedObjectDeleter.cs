@@ -1,7 +1,9 @@
 using UnityEngine;
+using FMODUnity;
 
 public class PlacedObjectDeleter : MonoBehaviour
 {
+    public EventReference touchSound;
     private void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player")
@@ -11,6 +13,10 @@ public class PlacedObjectDeleter : MonoBehaviour
             {
                 if (savedObject != null)
                 {
+                    if (pg.curBudget < pg.maxBudget)
+                    {
+                        RuntimeManager.PlayOneShot(touchSound);
+                    }
                     pg.Refund(savedObject.GetComponent<ObjectData>().objData.cost);
                     Destroy(savedObject);
                 }

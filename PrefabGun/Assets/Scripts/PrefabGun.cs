@@ -1,10 +1,12 @@
+using FMODUnity;
+using Patterkit.Patterplay;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using Patterkit.Patterplay;
 public class PrefabGun : MonoBehaviour
 {
     //0 is scan, 1 is create, 2 is delete
@@ -108,6 +110,7 @@ public class PrefabGun : MonoBehaviour
     LayerMask grabObjectsLayer;
     Collider previewColliders;
     public PatterBundleAsset dialogueBundle;
+    public EventReference[] sounds;
     // Game default settings
     private void Awake()
     {
@@ -129,6 +132,7 @@ public class PrefabGun : MonoBehaviour
         //eventually this is gonna need to be saved per file
         //hasGun = false;
         BuildBudgetLines();
+        RuntimeManager.PlayOneShot(sounds[3]);
 
     }
 
@@ -297,7 +301,7 @@ public class PrefabGun : MonoBehaviour
         savedObjects.Add(objData.objData);
         SaveManager.Instance.AddScannedObject(objData.objData.id);
         UpdateDisplay();
-
+        RuntimeManager.PlayOneShot(sounds[1]);
         if (objData.objData.id == 1)
         {
             DialogueController.Instance.StartDia(dialogueBundle, "xp-hills", "second-prefab");
@@ -347,10 +351,12 @@ public class PrefabGun : MonoBehaviour
         if (scroll.y > 0)
         {
             NextObject();
+            //RuntimeManager.PlayOneShot(sounds[2]);
         }
         else if (scroll.y < 0)
         {
             PreviousObject();
+            //RuntimeManager.PlayOneShot(sounds[2]);
         }
     }
 
@@ -364,6 +370,7 @@ public class PrefabGun : MonoBehaviour
             CancelPlace();
             return;
         }
+        RuntimeManager.PlayOneShot(sounds[0]);
 
         Vector3 placePos = targetPosition;
         Quaternion placeRot = targetRotation;
@@ -758,6 +765,11 @@ public class PrefabGun : MonoBehaviour
             body.detectCollisions = false;
         }
 
+        if (display.GetComponent<FanWind>())
+        {
+            display.GetComponent<FanWind>().StopSound();
+        }
+
         // Disable prefab behaviours
         foreach (MonoBehaviour behaviour in display.GetComponentsInChildren<MonoBehaviour>())
         {
@@ -917,6 +929,11 @@ public class PrefabGun : MonoBehaviour
         {
             body.isKinematic = true;
             body.detectCollisions = false;
+        }
+
+        if (prev.GetComponent<FanWind>())
+        {
+            prev.GetComponent<FanWind>().StopSound();
         }
 
         foreach (MonoBehaviour behaviour in prev.GetComponentsInChildren<MonoBehaviour>())

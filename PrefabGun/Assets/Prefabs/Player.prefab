@@ -211,6 +211,31 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fca438b62cc04da4398c4882972859c4, type: 2}
   - {fileID: 11400000, guid: 1e5b842b443fa574496f7fbf61e9d5e6, type: 2}
   dialogueBundle: {fileID: -7145371444118481695, guid: 614e8cdce6e8c2f46ab1b63e8c858567, type: 3}
+  sounds:
+  - Guid:
+      Data1: 195702695
+      Data2: 1297748088
+      Data3: 98466217
+      Data4: -88612962
+    Path: event:/Place_Block
+  - Guid:
+      Data1: -235478012
+      Data2: 1241639426
+      Data3: -968126529
+      Data4: 1861162443
+    Path: event:/Block_Load
+  - Guid:
+      Data1: 1341696506
+      Data2: 1074432439
+      Data3: -1937809224
+      Data4: 572171027
+    Path: event:/Choose_Block
+  - Guid:
+      Data1: -2133342166
+      Data2: 1128725774
+      Data3: -125738868
+      Data4: -1976195322
+    Path: event:/Level_Start
 --- !u!114 &-7989786145367587007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2579,6 +2604,7 @@ MonoBehaviour:
   stepGiveTime: 0.12
   groundedGrace: 0.1
   onIce: 0
+  sounds: []
 --- !u!114 &7660401859769028909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3796,6 +3822,13 @@ MonoBehaviour:
   prefabGun: {fileID: 3059690025070761662}
   menuPanel: {fileID: 1576215201793795453}
   listText: {fileID: 1278350642509588837}
+  sounds:
+  - Guid:
+      Data1: 2087571152
+      Data2: 1328033780
+      Data3: 1176563115
+      Data4: -669011659
+    Path: event:/Delete_Block
 --- !u!1 &8487939459473324911
 GameObject:
   m_ObjectHideFlags: 0

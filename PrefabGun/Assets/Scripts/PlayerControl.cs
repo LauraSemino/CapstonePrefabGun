@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using FMODUnity;
 
 public class PlayerControl : MonoBehaviour
 {
@@ -80,6 +81,7 @@ public class PlayerControl : MonoBehaviour
     private float groundedGraceTimer;
     private Vector3 lastGroundUp = Vector3.up;
     public bool onIce;
+    public EventReference[] sounds;
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
