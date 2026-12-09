@@ -1,4 +1,6 @@
 using UnityEngine;
+using FMODUnity;
+using FMOD.Studio;
 
 public class FanWind : MonoBehaviour
 {
@@ -6,8 +8,27 @@ public class FanWind : MonoBehaviour
     public float range = 4.5f;    // How far the wind blows
     public float radius = 1f;    // Width of the wind
     public bool on = true;
-
+    public EventReference fanSound;
+    private EventInstance inst;
     public LayerMask blowable;
+
+    private void Awake()
+    {
+        inst = RuntimeManager.CreateInstance(fanSound);
+        RuntimeManager.AttachInstanceToGameObject(inst, gameObject);
+        inst.start();
+    }
+
+    public void Deleted()
+    {
+        inst.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        inst.release();
+    }
+
+    public void StopSound()
+    {
+        Deleted();
+    }
 
     void FixedUpdate()
     {
@@ -20,7 +41,7 @@ public class FanWind : MonoBehaviour
                  
                  hit.rigidbody.AddForce(transform.up * windness, ForceMode.Acceleration);
            }
-       }
+    }
 
     public void FanState()
     {
@@ -30,5 +51,6 @@ public class FanWind : MonoBehaviour
         Animator am = GetComponentInChildren<Animator>();
         am.enabled = false;
         on = false;
+        StopSound();
     }
 }

@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -12,7 +13,7 @@ public class DeleteMenuManager : MonoBehaviour
     public PrefabGun prefabGun;
     public GameObject menuPanel;
     public TextMeshProUGUI listText;
-
+    public EventReference[] sounds;
     int selected = 0;
     ObjectOutline currentOutline;
 
@@ -123,11 +124,16 @@ public class DeleteMenuManager : MonoBehaviour
                 wall.RebuildTheWall();
             }
         }
+        if (obj.GetComponent<FanWind>())
+        {
+            obj.GetComponent<FanWind>().Deleted();
+        }
 
         // Give the budget back then remove the object
         prefabGun.Refund(data.objData.cost);
         prefabGun.placedObjects.Remove(obj);
         Destroy(obj);
+        RuntimeManager.PlayOneShot(sounds[0]);
     }
 }
 
