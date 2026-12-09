@@ -38,6 +38,8 @@ public class DialogueController : MonoBehaviour
 
     public void StartDia(PatterBundleAsset bundle, string scene, string block)
     {
+        if (currRunner != null)
+            EndDia();
         var engine = bundle.CreateEngine();
         currRunner = new PatterRunner(engine);
 
@@ -124,7 +126,6 @@ public class DialogueController : MonoBehaviour
         characterImage.localScale = Vector3.one * 0.6f;
 
         float timeddd = 0;
-
         while (timeddd < 1)
         {
             timeddd += Time.deltaTime;
