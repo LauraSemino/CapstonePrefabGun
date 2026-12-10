@@ -15,6 +15,10 @@ public class DialogueTrigger : MonoBehaviour
 
     public bool inRange;
 
+    private void Start()
+    {
+        GetComponent<MeshRenderer>().enabled = false;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag(playerTag))
