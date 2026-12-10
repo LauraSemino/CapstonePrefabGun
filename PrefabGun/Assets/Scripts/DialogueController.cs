@@ -27,6 +27,11 @@ public class DialogueController : MonoBehaviour
     public RectTransform characterImage;
     private Vector2 characterEndPos;
     private bool hasAnimated;
+    private Coroutine talkingAnimation;
+    public float talkingBounceSpeed = 7f;
+    public float talkingSquashAmount = 0.08f;
+    public float talkingBounceHeight = 4f;
+    private bool charAnimating;
 
 
     private void Awake()
@@ -117,11 +122,13 @@ public class DialogueController : MonoBehaviour
         currRunner.Next();
     }
 
+
     IEnumerator AnimateCharacter()
     {
+        charAnimating = true;
         characterImage.gameObject.SetActive(true);
 
-        Vector2 startPos = characterEndPos + new Vector2(-6, 2);
+        Vector2 startPos = characterEndPos + new Vector2(-80, 60);
         characterImage.anchoredPosition = startPos;
         characterImage.localScale = Vector3.one * 0.6f;
 
@@ -130,18 +137,37 @@ public class DialogueController : MonoBehaviour
         {
             timeddd += Time.deltaTime;
 
-            float goingSmooooth = 1 - Mathf.Pow(1 - Mathf.Clamp01(timeddd), 3);
+            float t = Mathf.Clamp01(timeddd);
 
-            characterImage.anchoredPosition = Vector2.Lerp(startPos, characterEndPos, goingSmooooth);
-            characterImage.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, goingSmooooth);
+            float goingSmooooth = 1 - Mathf.Pow(1 - t, 3);
+            float bounce = Mathf.Sin(t * Mathf.PI * 3) * (1 - t) * 15;
+
+            characterImage.anchoredPosition = Vector2.Lerp(startPos, characterEndPos, goingSmooooth) + Vector2.up * bounce;
+
+            float scale = Mathf.Lerp(0.6f, 1f, goingSmooooth);
+            characterImage.localScale = new Vector3(scale, scale, 1);
 
             yield return null;
         }
 
         characterImage.anchoredPosition = characterEndPos;
         characterImage.localScale = Vector3.one;
+        charAnimating = false;
     }
 
+    IEnumerator TalkingBounce()
+    {
+        while (true)
+        {
+            float bounce = Mathf.Sin(Time.time * talkingBounceSpeed);
+            float squash = Mathf.Abs(bounce) * talkingSquashAmount;
+
+            characterImage.localScale = new Vector3(1f + squash, 1f - squash, 1f);
+            characterImage.anchoredPosition = characterEndPos + Vector2.up * Mathf.Max(0, bounce) * talkingBounceHeight;
+
+            yield return null;
+        }
+    }
 
 
     IEnumerator TypeDia(string line)
@@ -149,6 +175,13 @@ public class DialogueController : MonoBehaviour
         isTyping = true;
         diaText.text = line;
         diaText.maxVisibleCharacters = 0;
+
+        while (charAnimating)
+            yield return null;
+
+        if (talkingAnimation == null)
+            talkingAnimation = StartCoroutine(TalkingBounce());
+
 
         for (int i = 0; i < line.Length; i++)
         {
@@ -160,6 +193,14 @@ public class DialogueController : MonoBehaviour
         diaText.maxVisibleCharacters = line.Length;
         isTyping = false;
 
+        if (talkingAnimation != null)
+        {
+            StopCoroutine(talkingAnimation);
+            talkingAnimation = null;
+
+            characterImage.anchoredPosition = characterEndPos;
+            characterImage.localScale = Vector3.one;
+        }
         yield return new WaitForSeconds(lineDelay);
 
         if (currRunner != null)
@@ -169,6 +210,13 @@ public class DialogueController : MonoBehaviour
     public void EndDia()
     {
         StopAllCoroutines();
+
+        charAnimating = false;
+        talkingAnimation = null;
+        hasAnimated = false;
+
+        characterImage.anchoredPosition = characterEndPos;
+        characterImage.localScale = Vector3.one;
 
         diaPanel.SetActive(false);
         diaText.text = "";
