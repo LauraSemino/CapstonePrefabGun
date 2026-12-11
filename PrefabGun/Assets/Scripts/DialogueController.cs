@@ -5,6 +5,7 @@ using System.Collections;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class DialogueController : MonoBehaviour
@@ -33,13 +34,42 @@ public class DialogueController : MonoBehaviour
     public float talkingBounceHeight = 4f;
     private bool charAnimating;
 
+    [Header("Devlog")]
+    public RectTransform devlogPanel;
+    public TMP_Text devlogText;
+    public float devlogSlideSpeed = 2f;
+
+    private bool isDevlog;
+    private bool isDevlogClosing;
+    private Vector2 devlogShownPos;
+    private Vector2 devlogHiddenPos;
+
 
     private void Awake()
     {
         Instance = this;
         diaPanel.SetActive(false);
         characterEndPos = characterImage.anchoredPosition;
+        devlogShownPos = devlogPanel.anchoredPosition;
+        devlogHiddenPos = devlogShownPos + Vector2.down * (devlogPanel.rect.height + 100);
+        devlogPanel.gameObject.SetActive(false);
+
     }
+
+    private void Update()
+    {
+        if (isDevlog && !isDevlogClosing && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            isDevlogClosing = true;
+
+            StopAllCoroutines();
+
+            currRunner = null;
+
+            StartCoroutine(SlideDevlog(devlogHiddenPos));
+        }
+    }
+
 
     public void StartDia(PatterBundleAsset bundle, string scene, string block)
     {
@@ -206,6 +236,70 @@ public class DialogueController : MonoBehaviour
         if (currRunner != null)
             currRunner.Next();
     }
+
+    public void StartDevlog(PatterBundleAsset bundle, string scene, string block)
+    {
+        if (currRunner != null)
+            EndDia();
+
+        isDevlog = true;
+        isDevlogClosing = false;
+        devlogText.text = "";
+        devlogPanel.gameObject.SetActive(true);
+        devlogPanel.anchoredPosition = devlogHiddenPos;
+
+        StartCoroutine(SlideDevlog(devlogShownPos));
+
+        var engine = bundle.CreateEngine();
+        currRunner = new PatterRunner(engine);
+
+        currRunner.Line += step =>
+        {
+            devlogText.text += step.Text + "\n\n";
+            currRunner.Next();
+        };
+
+        currRunner.Text += step =>
+        {
+            devlogText.text += step.Text + "\n\n";
+            currRunner.Next();
+        };
+
+        currRunner.GameEvent += step =>
+        {
+            currRunner.Next();
+        };
+
+        currRunner.Ended += reason =>
+        {
+            currRunner = null;
+        };
+
+        currRunner.Begin(scene, block);
+    }
+
+    IEnumerator SlideDevlog(Vector2 target)
+    {
+        Vector2 start = devlogPanel.anchoredPosition;
+        float timered = 0;
+
+        while (timered < 1)
+        {
+            timered += Time.deltaTime * devlogSlideSpeed;
+            float smooth = Mathf.SmoothStep(0, 1, timered);
+            devlogPanel.anchoredPosition = Vector2.Lerp(start, target, smooth);
+            yield return null;
+        }
+
+        devlogPanel.anchoredPosition = target;
+        if (isDevlogClosing)
+        {
+            devlogPanel.gameObject.SetActive(false);
+            isDevlog = false;
+            isDevlogClosing = false;
+        }
+    }
+
 
     public void EndDia()
     {
