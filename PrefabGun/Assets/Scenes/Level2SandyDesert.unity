@@ -10910,7 +10910,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &480127186
 Transform:
   m_ObjectHideFlags: 0
@@ -34033,12 +34033,16 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2890790195975719967, guid: 9dd634fce64d73243b12e5010df9ab78, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2890790195975719967, guid: 9dd634fce64d73243b12e5010df9ab78, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2890790195975719967, guid: 9dd634fce64d73243b12e5010df9ab78, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2890790195975719967, guid: 9dd634fce64d73243b12e5010df9ab78, type: 3}
       propertyPath: m_LocalPosition.z
@@ -38520,7 +38524,7 @@ Transform:
   m_GameObject: {fileID: 1828759010}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -37.5, y: 1, z: 153}
+  m_LocalPosition: {x: -37.5, y: 1, z: 173.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44287,6 +44291,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1458631708}
     m_Modifications:
     - target: {fileID: 402781067477602004, guid: 249cc5efd912f854ab66f287ed411754, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 402781067477602004, guid: 249cc5efd912f854ab66f287ed411754, type: 3}
       propertyPath: m_LocalPosition.x
       value: -16.547
       objectReference: {fileID: 0}
@@ -44296,7 +44304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 402781067477602004, guid: 249cc5efd912f854ab66f287ed411754, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 52.64
+      value: 53.14
       objectReference: {fileID: 0}
     - target: {fileID: 402781067477602004, guid: 249cc5efd912f854ab66f287ed411754, type: 3}
       propertyPath: m_LocalRotation.w
@@ -44326,6 +44334,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3044400833341107728, guid: 249cc5efd912f854ab66f287ed411754, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 27d0a76cbc9e865429a9f0ed35b86209, type: 2}
     - target: {fileID: 7431040779744773463, guid: 249cc5efd912f854ab66f287ed411754, type: 3}
       propertyPath: m_Name
       value: stairheight
