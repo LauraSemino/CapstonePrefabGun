@@ -304,7 +304,7 @@ public class PrefabGun : MonoBehaviour
         RuntimeManager.PlayOneShot(sounds[1]);
         if (objData.objData.id == 1)
         {
-            DialogueController.Instance.StartDia(dialogueBundle, "xp-hills", "second-prefab");
+            DialogueController.Instance.StartDia(dialogueBundle, "xp-hills", "second-prefab", false);
         }
     }
 

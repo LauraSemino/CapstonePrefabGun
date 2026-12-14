@@ -8,7 +8,7 @@ public class DialogueTrigger : MonoBehaviour
 
     public string startingScene;
     public string startingBlock;
-
+    public bool autoAdvance;
     public bool activated = false;
 
     private string playerTag = "Player";
@@ -28,7 +28,7 @@ public class DialogueTrigger : MonoBehaviour
 
         if (!activated)
         {
-            DialogueController.Instance.StartDia(dialogueBundle, startingScene, startingBlock);
+            DialogueController.Instance.StartDia(dialogueBundle, startingScene, startingBlock, autoAdvance);
             SaveManager.Instance.SeeDialogue(startingBlock);
             activated = true;
         }

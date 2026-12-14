@@ -17,6 +17,7 @@ public class DialogueController : MonoBehaviour
     public TMP_Text diaText;
     public float typeySpeed = 0.05f;
     public float lineDelay;
+    public GameObject indicator;
 
     [Header("The Illusion Of Buttons")]
     public Button[] choiceButtons;
@@ -43,7 +44,8 @@ public class DialogueController : MonoBehaviour
     private bool isDevlogClosing;
     private Vector2 devlogShownPos;
     private Vector2 devlogHiddenPos;
-
+    private bool autoAdvance;
+    private Coroutine typingRoutine;
 
     private void Awake()
     {
@@ -58,34 +60,70 @@ public class DialogueController : MonoBehaviour
 
     private void Update()
     {
-        if (isDevlog && !isDevlogClosing && Keyboard.current.eKey.wasPressedThisFrame)
+        if (diaPanel.activeSelf && !autoAdvance && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            isDevlogClosing = true;
+           if (isDevlog && !isDevlogClosing)
+            {
+                isDevlogClosing = true;
 
-            StopAllCoroutines();
+                StopAllCoroutines();
 
-            currRunner = null;
+                currRunner = null;
 
-            StartCoroutine(SlideDevlog(devlogHiddenPos));
+                StartCoroutine(SlideDevlog(devlogHiddenPos));
+
+                return;
+            }
+            if (isTyping)
+            {
+                if (typingRoutine !=null)
+                   StopCoroutine(typingRoutine);
+                typingRoutine = null;
+
+                diaText.maxVisibleCharacters = diaText.text.Length;
+                isTyping = false;
+                if (talkingAnimation != null)
+                {
+                    StopCoroutine(talkingAnimation);
+                    talkingAnimation = null;
+                    characterImage.anchoredPosition = characterEndPos;
+                    characterImage.localScale = Vector3.one;
+                }
+            }
+            else if (currRunner != null){
+                currRunner.Next();
+            }
+            {
+                
+            }
         }
     }
 
 
-    public void StartDia(PatterBundleAsset bundle, string scene, string block)
+    public void StartDia(PatterBundleAsset bundle, string scene, string block, bool auto)
     {
         if (currRunner != null)
             EndDia();
+        autoAdvance = auto;
+        if (autoAdvance)
+        {
+            indicator.SetActive(false);
+        }
+        else
+        {
+            indicator.SetActive(true);
+        }
         var engine = bundle.CreateEngine();
         currRunner = new PatterRunner(engine);
 
         currRunner.Line += step =>
         {
-            StartCoroutine(TypeDia(step.Text));
+            typingRoutine = StartCoroutine(TypeDia(step.Text));
         };
 
         currRunner.Text += step =>
         {
-            StartCoroutine(TypeDia(step.Text));
+            typingRoutine = StartCoroutine(TypeDia(step.Text));
         };
 
         currRunner.GameEvent += step =>
@@ -202,6 +240,8 @@ public class DialogueController : MonoBehaviour
 
     IEnumerator TypeDia(string line)
     {
+        if (isTyping)
+            yield break;
         isTyping = true;
         diaText.text = line;
         diaText.maxVisibleCharacters = 0;
@@ -231,10 +271,14 @@ public class DialogueController : MonoBehaviour
             characterImage.anchoredPosition = characterEndPos;
             characterImage.localScale = Vector3.one;
         }
-        yield return new WaitForSeconds(lineDelay);
+        if (autoAdvance)
+        {
+            yield return new WaitForSeconds(lineDelay);
 
-        if (currRunner != null)
-            currRunner.Next();
+            if (currRunner != null)
+               currRunner.Next();
+        }
+        typingRoutine = null;
     }
 
     public void StartDevlog(PatterBundleAsset bundle, string scene, string block)
