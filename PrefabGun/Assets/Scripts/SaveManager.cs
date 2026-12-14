@@ -39,6 +39,29 @@ public class SaveManager : MonoBehaviour
         SaveGame();
     }
 
+    public void CollectDevlog(string id)
+    {
+        if (!data.devlogsGot.Contains(id))
+            data.devlogsGot.Add(id);
+
+        SaveGame();
+    }
+
+    public void SeeDialogue(string id)
+    {
+        if (!data.dialogueSeen.Contains(id))
+            data.dialogueSeen.Add(id);
+
+        SaveGame();
+    }
+
+    public void CollectGun()
+    {
+        data.hasGun = true;
+
+        SaveGame();
+    }
+
     public void SetLastDeleter(string id)
     {
         data.lastCheckpoint = id;
@@ -97,7 +120,8 @@ public class SaveManager : MonoBehaviour
     void ApplySaveData()
     {
         PrefabGun pg = FindFirstObjectByType<PrefabGun>();
-
+        if (data.hasGun)
+            pg.hasGun = true;
         if (pg != null)
         {
             foreach (string id in data.scannedObjects)
@@ -113,6 +137,7 @@ public class SaveManager : MonoBehaviour
 
         ApplyBudgetUpgrades();
         ApplyCheckpoint();
+        ApplyDialogueStuff();
     }
 
     void ApplyBudgetUpgrades()
@@ -126,6 +151,30 @@ public class SaveManager : MonoBehaviour
             {
                 upgrade.isCollected = true;
                 upgrade.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    void ApplyDialogueStuff()
+    {
+        DialogueTrigger[] dts = FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None);
+        foreach (DialogueTrigger dt in dts)
+        {
+            string block = dt.GetComponent<DialogueTrigger>().startingBlock;
+
+            if (data.dialogueSeen.Contains(block))
+            {
+                dt.gameObject.SetActive(false);
+            }
+        }
+        DevlogTrigger[] devts = FindObjectsByType<DevlogTrigger>(FindObjectsSortMode.None);
+        foreach (DevlogTrigger devt in devts)
+        {
+            string block = devt.GetComponent<DevlogTrigger>().startingBlock;
+
+            if (data.devlogsGot.Contains(block))
+            {
+                devt.gameObject.SetActive(false);
             }
         }
     }

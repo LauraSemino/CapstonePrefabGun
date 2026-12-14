@@ -24,6 +24,7 @@ public class DevlogTrigger : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             DialogueController.Instance.StartDevlog(devlogBundle, startingScene, startingBlock);
+            SaveManager.Instance.CollectDevlog(startingBlock);
             collected = true;
             gameObject.SetActive(false);
         }

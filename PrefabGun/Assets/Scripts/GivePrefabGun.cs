@@ -21,6 +21,7 @@ public class GivePrefabGun : MonoBehaviour
         {
             prefabGunModel.SetActive(false);
             other.GetComponentInChildren<PrefabGun>().hasGun = true;
+            SaveManager.Instance.CollectGun();
             collected = true;
         }
     }

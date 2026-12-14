@@ -29,7 +29,7 @@ public class DialogueTrigger : MonoBehaviour
         if (!activated)
         {
             DialogueController.Instance.StartDia(dialogueBundle, startingScene, startingBlock);
-
+            SaveManager.Instance.SeeDialogue(startingBlock);
             activated = true;
         }
     }
