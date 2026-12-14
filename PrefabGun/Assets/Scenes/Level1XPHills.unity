@@ -589,6 +589,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5163535007972864591, guid: 3fe39045cedb58a4388cac8edfa35e39, type: 3}
+      propertyPath: autoAdvance
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5163535007972864591, guid: 3fe39045cedb58a4388cac8edfa35e39, type: 3}
       propertyPath: startingBlock
       value: movement-jump-tutorial
       objectReference: {fileID: 0}
@@ -2513,6 +2517,10 @@ PrefabInstance:
     - target: {fileID: 4422535649521632389, guid: 3fe39045cedb58a4388cac8edfa35e39, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5163535007972864591, guid: 3fe39045cedb58a4388cac8edfa35e39, type: 3}
+      propertyPath: autoAdvance
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5163535007972864591, guid: 3fe39045cedb58a4388cac8edfa35e39, type: 3}
       propertyPath: startingBlock
