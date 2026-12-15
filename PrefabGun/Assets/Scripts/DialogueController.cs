@@ -60,7 +60,7 @@ public class DialogueController : MonoBehaviour
 
     private void Update()
     {
-        if (diaPanel.activeSelf && !autoAdvance && Keyboard.current.eKey.wasPressedThisFrame)
+        if (Keyboard.current.eKey.wasPressedThisFrame)
         {
            if (isDevlog && !isDevlogClosing)
             {
@@ -74,7 +74,7 @@ public class DialogueController : MonoBehaviour
 
                 return;
             }
-            if (isTyping)
+            if (isTyping && diaPanel.activeSelf && !autoAdvance )
             {
                 if (typingRoutine !=null)
                    StopCoroutine(typingRoutine);
