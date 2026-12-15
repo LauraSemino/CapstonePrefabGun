@@ -133,6 +133,11 @@ public class SaveManager : MonoBehaviour
             }
         }
 
+        if (data.dialogueSeen.Count > 0)
+        {
+            DialogueController.Instance.mrGo.SetActive(true);
+        }
+
         CalculateBudget();
 
         ApplyBudgetUpgrades();
