@@ -5,12 +5,21 @@
     },
     {
       "name": "TEXT PROMPT:"
+    },
+    {
+      "name": "PERCY"
+    },
+    {
+      "name": "CATHERINE"
+    },
+    {
+      "name": "MARC"
     }
   ],
   "content": {
-    "hash": "126otr8",
+    "hash": "0usyc2b",
     "project": "proj_u5p7p1dm",
-    "structureHash": "0kzeqee"
+    "structureHash": "0z4ahtk"
   },
   "gameDataFields": {
     "gameEvent": [
@@ -47,6 +56,7 @@
             {
               "beats": [
                 {
+                  "action": true,
                   "id": "T_o8h6bdu9",
                   "kind": "text"
                 }
@@ -58,6 +68,65 @@
           "gameId": "main",
           "id": "blk_ma6z3r7m",
           "name": "Main",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "CATHERINE",
+                  "id": "L_mc10lscs",
+                  "kind": "line"
+                },
+                {
+                  "character": "MARC",
+                  "id": "L_ry9dtn72",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_67ks2kbb",
+                  "kind": "line"
+                },
+                {
+                  "character": "MARC",
+                  "id": "L_vhy6i6vu",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_g4d0uh5m",
+                  "kind": "line"
+                },
+                {
+                  "character": "MARC",
+                  "id": "L_vb8i99v3",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_spo0jder",
+                  "kind": "line"
+                },
+                {
+                  "action": true,
+                  "id": "L_to699mib",
+                  "kind": "text"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_2l6s7kq5",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_xthjydtk",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "devlog-2",
+          "id": "blk_y15wjoo6",
+          "name": "Devlog 2",
           "type": "block"
         }
       ],
@@ -158,6 +227,11 @@
                   "character": "MR GO:",
                   "id": "L_9w5sbq2o",
                   "kind": "line"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_3spcpvsm",
+                  "kind": "line"
                 }
               ],
               "id": "sn_m3g6hvvl",
@@ -180,12 +254,7 @@
                 },
                 {
                   "character": "MR GO:",
-                  "id": "L_tn4pjrb8",
-                  "kind": "line"
-                },
-                {
-                  "character": "MR GO:",
-                  "id": "L_htkb9awl",
+                  "id": "L_tgrr55ut",
                   "kind": "line"
                 }
               ],
@@ -224,6 +293,13 @@
               ],
               "id": "sn_o7qh7kb5",
               "type": "snippet"
+            },
+            {
+              "id": "sn_8xi25k0q",
+              "jump": {
+                "to": "blk_z19ke268"
+              },
+              "type": "snippet"
             }
           ],
           "gameId": "second-prefab",
@@ -254,11 +330,6 @@
           "children": [
             {
               "beats": [
-                {
-                  "action": true,
-                  "id": "L_zawvjmjs",
-                  "kind": "text"
-                },
                 {
                   "character": "MR GO:",
                   "id": "L_34yhtopw",
@@ -299,15 +370,44 @@
             {
               "beats": [
                 {
+                  "character": "PERCY",
+                  "id": "L_x3ntdxa3",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_xaaa8pwr",
+                  "kind": "line"
+                },
+                {
+                  "character": "PERCY",
+                  "id": "L_j84l3emk",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_ws8yh48t",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_iy23wh6d",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "devlog-1",
+          "id": "blk_qw8cibhx",
+          "name": "Devlog 1",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
                   "character": "MR GO:",
                   "direction": "Green Light",
                   "id": "L_2ke6a3d1",
                   "kind": "line"
-                },
-                {
-                  "action": true,
-                  "id": "L_rvu4j27w",
-                  "kind": "text"
                 }
               ],
               "id": "sn_hkat5mtw",
@@ -331,6 +431,135 @@
       "id": "scn_afbpj0e6",
       "name": "XP Hills",
       "type": "scene"
+    },
+    "scn_iz4mzht1": {
+      "blocks": [
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "action": true,
+                  "id": "T_84e8pi28",
+                  "kind": "text"
+                }
+              ],
+              "id": "sn_07152ef7",
+              "jump": {
+                "to": "END"
+              },
+              "type": "snippet"
+            }
+          ],
+          "gameId": "main",
+          "id": "blk_pysa3hsk",
+          "name": "Main",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "PERCY",
+                  "id": "L_8k1tbv28",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_ocxnw8gw",
+                  "kind": "line"
+                },
+                {
+                  "character": "PERCY",
+                  "id": "L_gaj16zih",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_ull1mech",
+                  "kind": "line"
+                },
+                {
+                  "character": "PERCY",
+                  "id": "L_34c2qqk0",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_0g2nbg6d",
+                  "kind": "line"
+                },
+                {
+                  "character": "PERCY",
+                  "id": "L_xlp50w2m",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_arumdiyj",
+                  "kind": "line"
+                },
+                {
+                  "character": "PERCY",
+                  "id": "L_umu1p3ay",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_3p90925g",
+                  "kind": "line"
+                },
+                {
+                  "character": "PERCY",
+                  "id": "L_6hpwfsll",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_gv6t9sj2",
+                  "kind": "line"
+                },
+                {
+                  "character": "PERCY",
+                  "id": "L_1tdb5yxt",
+                  "kind": "line"
+                },
+                {
+                  "character": "CATHERINE",
+                  "id": "L_vuvqpq00",
+                  "kind": "line"
+                },
+                {
+                  "character": "PERCY",
+                  "id": "L_tkrb44pe",
+                  "kind": "line"
+                },
+                {
+                  "action": true,
+                  "id": "L_sqi55qf6",
+                  "kind": "text"
+                },
+                {
+                  "action": true,
+                  "id": "L_7jhllc5y",
+                  "kind": "text"
+                }
+              ],
+              "id": "sn_p3qqg3ga",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "devlog-3",
+          "id": "blk_d50gfiz7",
+          "name": "Devlog 3",
+          "type": "block"
+        }
+      ],
+      "gameId": "poolrooms",
+      "id": "scn_iz4mzht1",
+      "name": "Poolrooms",
+      "type": "scene"
     }
   },
   "schema": "patter/bundle@0",
@@ -339,21 +568,50 @@
   },
   "strings": {
     "en": {
+      "L_0g2nbg6d": "...",
       "L_0wbzvjio": "\"It looks like you're trying to get started as a new employee. Would you like me to help you with that?\"",
+      "L_1tdb5yxt": "Answer is none. BHQ already said their decision is final, we should get documents of dissolution any day now.",
       "L_2ke6a3d1": "Keep using the prefab tool to design interesting levels, and be sure to show your supervisor when you're done to mark off your story points!",
+      "L_2l6s7kq5": "Fix it. Get us back on track.",
+      "L_34c2qqk0": "They said some of the designers and programmers can get shifted around to other teams, but not nearly everyone. Said they only have room for like, 25 people.",
       "L_34yhtopw": "Scrolling on your scroll wheel while in placement mode instead increases or decreases the prefab's distance from you!",
-      "L_4dkcmchk": "Using the prefab tool is easy: Just point it at an object and left click to make a prefab of that object.",
+      "L_3p90925g": "...",
+      "L_3spcpvsm": "Using the prefab tool is easy: Just point it at an object and left click to make a prefab of that object.",
+      "L_4dkcmchk": "Hold down right click to project a new prefab in front of you, and release to instantiate that object, making an exact* copy that you can use however you want!",
       "L_52lyfliy": "You found the prefab tool! This is your best friend as a junior developer.",
+      "L_67ks2kbb": "*scoffs* Sure. Getting called a 'Killer Instinct ripoff' isn't that bad. Middling-at-best reviews aren't that bad. Alex Valle himself saying he wouldn't touch our game if the cabinet was free isn't that bad.",
+      "L_6hpwfsll": "Trying to calculate how much more time you can buy yourself by 'trimming the fat' again?",
+      "L_7jhllc5y": "[MUFFLED SCREAM, IMPACT AGAINST DOOR, GLASS SHATTERING] ",
       "L_8gj3h6j5": "As a junior game dev, I’m sure you don’t need to be told that you navigate this world using WASD to move and Spacebar to jump. Take a look around with the Mouse too!",
+      "L_8k1tbv28": "Cath, it's over.",
       "L_9w5sbq2o": "We created the tool to help you newbies learn how level development works without needing to know the ins and outs of our proprietary coding language.",
-      "L_htkb9awl": "Just remember: you can't spawn a prefab inside level geometry, or inside your own character model.",
+      "L_arumdiyj": "...",
+      "L_g4d0uh5m": "The game's crashing and burning and it hasn't been a week. We need a plan. Damage control, Marc. It's what a founder is supposed to do.",
+      "L_gaj16zih": "There's no more money left. We burned it all and BHQ is pulling the plug.",
+      "L_gv6t9sj2": "...",
+      "L_j84l3emk": "So we made our own engine in just six months, developed a first-of-its-kind FPGUI (First Person Graphical User Interface) to onboard new hires without them needing to get graduate degrees in our proprietary language, and got to work.",
       "L_loa6ek7e": "While holding down right click, try holding down left click too! Holding down both buttons at the same time lets you rotate the prefab in any direction by simply moving your mouse around!",
       "L_ltc4sa1c": "When you have multiple prefabs in your tool's memory, you can cycle between them by scrolling up or down on your scroll wheel.",
+      "L_mc10lscs": "We're getting slaughtered by reviewers.",
       "L_nvurgzwv": "Woah, hold on there, buddy! You just scanned a second object. Do you even know how to switch between your prefabs?",
+      "L_ocxnw8gw": "...",
       "L_owhu03i9": "Welcome, new developer, to Studio Trigon! We’re currently developing _____, an ambitious adventure platformer that should rival anything the big guys are making!",
-      "L_rvu4j27w": "Mr. Go then shrinks into a blip on the screen and isn't seen again until level 2. ",
-      "L_tn4pjrb8": "Hold down right click to project a new prefab in front of you, and release to instantiate that object, making an exact* copy that you can use however you want!",
-      "L_zawvjmjs": "Mr. Go wanders back on screen.",
+      "L_ry9dtn72": "It's not that bad, Cath.",
+      "L_spo0jder": "Marc, there is no confidence in the product! We've had programming, QA, and design dreading release day for months now because everyone who was actually work on the game saw the writing on the wall: the game is flawed down to the design, and the team didn't have the time to fix problems on top of problems. If we wanted to make a game that people would actually play and enjoy, we needed a lot more time to fix these issues.",
+      "L_sqi55qf6": "[DOOR OPENING, CLOSING]",
+      "L_tgrr55ut": "Just remember: you can't spawn a prefab inside level geometry, or inside your own character model.",
+      "L_tkrb44pe": "Goodbye, Catherine.",
+      "L_to699mib": "*sound of papers being slapped down on a desk*",
+      "L_ull1mech": "...",
+      "L_umu1p3ay": "What? What is that look?",
+      "L_vb8i99v3": "I hear you. I get it. It's just, how weak will I- will <i>we</i> look when we come out and disown this game that took us two years to make after a week of bad reviews? Shouldn't we have confidence in our product?",
+      "L_vhy6i6vu": "Jesus, Cath. I get it.",
+      "L_vuvqpq00": "...",
+      "L_ws8yh48t": "As you can imagine, hiring dozens of new developers and building our own game engine are not cheap endeavours, so we're thankful to have BHQ as a publisher now. We believe there are great things coming from this studio very soon. We can't wait for you to get a look at them.",
+      "L_x3ntdxa3": "Of course, we were inspired by the greats, but we wanted to do something truly ambitious. After the disaster that was <i>Mangled Blood</i>, it would have been easy for us to try to lay low forever, not make too many waves and try to eke by.",
+      "L_xaaa8pwr": "But that's not what we do at Trigon. We always want to be leading the pack, doing the unexpected.",
+      "L_xlp50w2m": "Can you at least say something?",
+      "T_84e8pi28": "A new scene.",
       "T_o8h6bdu9": "A new scene."
     }
   },
