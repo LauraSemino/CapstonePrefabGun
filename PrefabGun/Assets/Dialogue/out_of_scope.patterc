@@ -17,9 +17,9 @@
     }
   ],
   "content": {
-    "hash": "0usyc2b",
+    "hash": "1pn3jjr",
     "project": "proj_u5p7p1dm",
-    "structureHash": "0z4ahtk"
+    "structureHash": "1uoh8y1"
   },
   "gameDataFields": {
     "gameEvent": [
@@ -56,9 +56,9 @@
             {
               "beats": [
                 {
-                  "action": true,
+                  "character": "MR GO:",
                   "id": "T_o8h6bdu9",
-                  "kind": "text"
+                  "kind": "line"
                 }
               ],
               "id": "sn_vobh0s1s",
@@ -67,7 +67,179 @@
           ],
           "gameId": "main",
           "id": "blk_ma6z3r7m",
-          "name": "Main",
+          "name": "Spawn",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_4lb2t41d",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_wrps93av",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "hazard-pits",
+          "id": "blk_qh4s3zx1",
+          "name": "Hazard Pits",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_fk9eqkh0",
+                  "kind": "line"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_ubwt3cxw",
+                  "kind": "line"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_wh6q7onv",
+                  "kind": "line"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_fojkj24w",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_s8pucivs",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "hazard-context",
+          "id": "blk_abxm1gpl",
+          "name": "Hazard Context",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_58eynbnt",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_xpjaqqyl",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "pyramid-door",
+          "id": "blk_x1vpirgh",
+          "name": "Pyramid Door",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_ofk7s2lr",
+                  "kind": "line"
+                },
+                {
+                  "character": "MR GO:",
+                  "id": "L_y373in09",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_xk9q8dum",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "no-build-zone",
+          "id": "blk_nycgr72u",
+          "name": "No Build Zone",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_s2eb4say",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_jsgdb40f",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "seeing-budget-upgrade",
+          "id": "blk_sf5n0pez",
+          "name": "Seeing Budget Upgrade",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_2alvk1la",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_6o0g4vpa",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "budget-upgrade",
+          "id": "blk_p4u4syea",
+          "name": "Budget Upgrade",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_8b1w30su",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_3tqtw64g",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "if-at-6-budget",
+          "id": "blk_q1fz1g1m",
+          "name": "If at 6 budget",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_5w5uche0",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_yklgkei4",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "max-budget-update",
+          "id": "blk_lvcowpvg",
+          "name": "Max Budget Update",
           "type": "block"
         },
         {
@@ -439,21 +611,56 @@
             {
               "beats": [
                 {
-                  "action": true,
+                  "character": "MR GO:",
                   "id": "T_84e8pi28",
-                  "kind": "text"
+                  "kind": "line"
                 }
               ],
               "id": "sn_07152ef7",
-              "jump": {
-                "to": "END"
-              },
               "type": "snippet"
             }
           ],
           "gameId": "main",
           "id": "blk_pysa3hsk",
-          "name": "Main",
+          "name": "Spawn",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_142bk7qf",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_5u9vkqyl",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "first-room",
+          "id": "blk_uunxua7q",
+          "name": "First Room",
+          "type": "block"
+        },
+        {
+          "children": [
+            {
+              "beats": [
+                {
+                  "character": "MR GO:",
+                  "id": "L_1tmlp9pl",
+                  "kind": "line"
+                }
+              ],
+              "id": "sn_49v3iyu7",
+              "type": "snippet"
+            }
+          ],
+          "gameId": "second-room",
+          "id": "blk_bkohlm38",
+          "name": "Second Room",
           "type": "block"
         },
         {
@@ -570,7 +777,10 @@
     "en": {
       "L_0g2nbg6d": "...",
       "L_0wbzvjio": "\"It looks like you're trying to get started as a new employee. Would you like me to help you with that?\"",
+      "L_142bk7qf": "Is that... water? Who made a water volume? Where are we?",
       "L_1tdb5yxt": "Answer is none. BHQ already said their decision is final, we should get documents of dissolution any day now.",
+      "L_1tmlp9pl": "This is wrong. This place shouldn't be here. <i>I</i> definitely shouldn't be here.",
+      "L_2alvk1la": "Oh, you found a <i>Budget Upgrade</i>! Each stick of RAM you find upgrades your Prefab Tool's maximum capacity of prefabs that can exist in the world.",
       "L_2ke6a3d1": "Keep using the prefab tool to design interesting levels, and be sure to show your supervisor when you're done to mark off your story points!",
       "L_2l6s7kq5": "Fix it. Get us back on track.",
       "L_34c2qqk0": "They said some of the designers and programmers can get shifted around to other teams, but not nearly everyone. Said they only have room for like, 25 people.",
@@ -578,14 +788,20 @@
       "L_3p90925g": "...",
       "L_3spcpvsm": "Using the prefab tool is easy: Just point it at an object and left click to make a prefab of that object.",
       "L_4dkcmchk": "Hold down right click to project a new prefab in front of you, and release to instantiate that object, making an exact* copy that you can use however you want!",
+      "L_4lb2t41d": "...don't fall in that. It's some sort of corrupted texture, and if your character model touches it you'll really hate what happens.",
       "L_52lyfliy": "You found the prefab tool! This is your best friend as a junior developer.",
+      "L_58eynbnt": "Helloooooooo? Anybody home?",
+      "L_5w5uche0": "You now have a max budget of [BUDGET].",
       "L_67ks2kbb": "*scoffs* Sure. Getting called a 'Killer Instinct ripoff' isn't that bad. Middling-at-best reviews aren't that bad. Alex Valle himself saying he wouldn't touch our game if the cabinet was free isn't that bad.",
       "L_6hpwfsll": "Trying to calculate how much more time you can buy yourself by 'trimming the fat' again?",
       "L_7jhllc5y": "[MUFFLED SCREAM, IMPACT AGAINST DOOR, GLASS SHATTERING] ",
+      "L_8b1w30su": "Oh, it looks like you found one after I said goodbye in the last level! See, you've got this, even if you are new and don't know what's going on yet. I believe in you, even if nobody else does!",
       "L_8gj3h6j5": "As a junior game dev, I’m sure you don’t need to be told that you navigate this world using WASD to move and Spacebar to jump. Take a look around with the Mouse too!",
       "L_8k1tbv28": "Cath, it's over.",
       "L_9w5sbq2o": "We created the tool to help you newbies learn how level development works without needing to know the ins and outs of our proprietary coding language.",
       "L_arumdiyj": "...",
+      "L_fk9eqkh0": "...",
+      "L_fojkj24w": "Not to worry though! You'll respawn at the last checkpoint you touched. The memory of what it feels like to be torn apart polygon by polygon fades with time, and it hardly even keeps you up at night after a while.",
       "L_g4d0uh5m": "The game's crashing and burning and it hasn't been a week. We need a plan. Damage control, Marc. It's what a founder is supposed to do.",
       "L_gaj16zih": "There's no more money left. We burned it all and BHQ is pulling the plug.",
       "L_gv6t9sj2": "...",
@@ -595,24 +811,29 @@
       "L_mc10lscs": "We're getting slaughtered by reviewers.",
       "L_nvurgzwv": "Woah, hold on there, buddy! You just scanned a second object. Do you even know how to switch between your prefabs?",
       "L_ocxnw8gw": "...",
+      "L_ofk7s2lr": "Another broken volume! This one doesn't hurt you, I don't think, but the position this volume is mapped to is out of bounds, so any objects you try to create inside the volume get warped there and destroyed immediately.",
       "L_owhu03i9": "Welcome, new developer, to Studio Trigon! We’re currently developing _____, an ambitious adventure platformer that should rival anything the big guys are making!",
       "L_ry9dtn72": "It's not that bad, Cath.",
+      "L_s2eb4say": "What... is that?",
       "L_spo0jder": "Marc, there is no confidence in the product! We've had programming, QA, and design dreading release day for months now because everyone who was actually work on the game saw the writing on the wall: the game is flawed down to the design, and the team didn't have the time to fix problems on top of problems. If we wanted to make a game that people would actually play and enjoy, we needed a lot more time to fix these issues.",
       "L_sqi55qf6": "[DOOR OPENING, CLOSING]",
       "L_tgrr55ut": "Just remember: you can't spawn a prefab inside level geometry, or inside your own character model.",
       "L_tkrb44pe": "Goodbye, Catherine.",
       "L_to699mib": "*sound of papers being slapped down on a desk*",
+      "L_ubwt3cxw": "What happens? Well, first you experience indescribable pain as your vertices all get set to different random positions,",
       "L_ull1mech": "...",
       "L_umu1p3ay": "What? What is that look?",
       "L_vb8i99v3": "I hear you. I get it. It's just, how weak will I- will <i>we</i> look when we come out and disown this game that took us two years to make after a week of bad reviews? Shouldn't we have confidence in our product?",
       "L_vhy6i6vu": "Jesus, Cath. I get it.",
       "L_vuvqpq00": "...",
+      "L_wh6q7onv": "and then one frame later, you die.",
       "L_ws8yh48t": "As you can imagine, hiring dozens of new developers and building our own game engine are not cheap endeavours, so we're thankful to have BHQ as a publisher now. We believe there are great things coming from this studio very soon. We can't wait for you to get a look at them.",
       "L_x3ntdxa3": "Of course, we were inspired by the greats, but we wanted to do something truly ambitious. After the disaster that was <i>Mangled Blood</i>, it would have been easy for us to try to lay low forever, not make too many waves and try to eke by.",
       "L_xaaa8pwr": "But that's not what we do at Trigon. We always want to be leading the pack, doing the unexpected.",
       "L_xlp50w2m": "Can you at least say something?",
-      "T_84e8pi28": "A new scene.",
-      "T_o8h6bdu9": "A new scene."
+      "L_y373in09": "Any objects created outside this zone, including your own character model, should be safe to enter as long as they already exist.",
+      "T_84e8pi28": "... What is this place?",
+      "T_o8h6bdu9": "You found the exit and made it to Level 2! Good work. Obviously [HIRING MANAGER] knew what they were looking at when they interviewed you!"
     }
   },
   "voiced": true
