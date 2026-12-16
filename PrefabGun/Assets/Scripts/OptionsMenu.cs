@@ -1,7 +1,8 @@
+using FMOD.Studio;
+using FMODUnity;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using FMODUnity;
 
 public class OptionsMenu : MonoBehaviour
 {
@@ -9,9 +10,8 @@ public class OptionsMenu : MonoBehaviour
 
     public Slider sensitivitySlider;
     public Slider volumeSlider;
-    public TMP_Dropdown resolutionDropdown;
+    public Toggle fullscreenToggle;
 
-    Resolution[] resolutions;
 
     void Start()
     {
@@ -23,25 +23,13 @@ public class OptionsMenu : MonoBehaviour
         sensitivitySlider.value = sensitivity;
         player.SetSensitivity(sensitivity);
 
-        // Volume
-        volumeSlider.minValue = 0f;
-        volumeSlider.maxValue = 1f;
-
         float volume = PlayerPrefs.GetFloat("Volume", 1f);
         volumeSlider.value = volume;
+        ChangeVolume(volume);
 
-        RuntimeManager.StudioSystem.setParameterByName("MasterVolume", volume);
-
-        // Resolutions
-        resolutions = Screen.resolutions;
-        resolutionDropdown.ClearOptions();
-
-        foreach (Resolution resolution in resolutions)
-        {
-            resolutionDropdown.options.Add(new TMP_Dropdown.OptionData(resolution.width + " x " + resolution.height));
-        }
-
-        resolutionDropdown.RefreshShownValue();
+        bool fullscreen = PlayerPrefs.GetInt("Fullscreen", 1) == 1;
+        fullscreenToggle.isOn = fullscreen;
+        ChangeFullscreen(fullscreen);
     }
 
     public void ChangeSensitivity(float value)
@@ -51,17 +39,21 @@ public class OptionsMenu : MonoBehaviour
         PlayerPrefs.SetFloat("Sensitivity", value);
     }
 
-    public void ChangeVolume(float value)
+    public void ChangeVolume(float volume)
     {
-        RuntimeManager.StudioSystem.setParameterByName("MasterVolume", value);
-        PlayerPrefs.SetFloat("Volume", value);
+        Bus masterBus = RuntimeManager.GetBus("bus:/");
+        masterBus.setVolume(volume);
+
+        PlayerPrefs.SetFloat("Volume", volume);
+        PlayerPrefs.Save();
     }
 
-    public void ChangeResolution(int index)
+    public void ChangeFullscreen(bool fullscreen)
     {
-        Resolution resolution = resolutions[index];
+        Screen.fullScreen = fullscreen;
 
-        Screen.SetResolution(resolution.width, resolution.height, Screen.fullScreen);
+        PlayerPrefs.SetInt("Fullscreen", fullscreen ? 1 : 0);
+        PlayerPrefs.Save();
     }
 }
 

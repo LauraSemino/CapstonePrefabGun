@@ -14,6 +14,8 @@ public class SceneManagement : MonoBehaviour
     {
         //additional code for a fade in/fade out to make the loads less awkward
         SaveManager.Instance.SaveLevel(scene);
+        SaveManager.Instance.CompleteLevel();
         SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
+        SaveManager.Instance.StartLevel();
     }
 }
