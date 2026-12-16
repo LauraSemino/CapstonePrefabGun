@@ -401,6 +401,7 @@ public class PrefabGun : MonoBehaviour
 
             ObjectData data = placedDownObject.GetComponent<ObjectData>();
             data.createdByPlayer = true;
+            SaveManager.Instance.AddObjectUsed();
         }
         timer = 0;
         ExitPlace();

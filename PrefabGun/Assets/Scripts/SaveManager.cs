@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,6 +13,18 @@ public class SaveManager : MonoBehaviour
     SaveData data = new SaveData();
     string savePath;
     private int id;
+
+    public float levelTimer;
+    public int objectsUse;
+
+    public bool showTimer;
+    public bool showCounter;
+
+    public GameObject timer;
+    public TextMeshProUGUI timerText;
+    public GameObject counter;
+    [SerializeField] private TextMeshProUGUI counterText;
+
 
     void Awake()
     {
@@ -24,11 +38,14 @@ public class SaveManager : MonoBehaviour
         savePath = Application.persistentDataPath + "/save.json";
 
         LoadGame();
+        showTimer = PlayerPrefs.GetInt("ShowTimer", 0) == 1;
+        showCounter = PlayerPrefs.GetInt("ShowCounter", 0) == 1;
     }
 
     void Start()
     {
         ApplySaveData();
+        ApplyCounters();
     }
 
     public void CollectBudgetUpgrade(string id)
@@ -58,7 +75,6 @@ public class SaveManager : MonoBehaviour
     public void CollectGun()
     {
         data.hasGun = true;
-
         SaveGame();
     }
 
@@ -82,64 +98,52 @@ public class SaveManager : MonoBehaviour
             string json = File.ReadAllText(savePath);
             data = JsonUtility.FromJson<SaveData>(json);
 
-            if (data == null)
-                data = new SaveData();
-
-            if (data.budgetUpgrades == null)
-                data.budgetUpgrades = new List<string>();
-
-            if (data.scannedObjects == null)
-                data.scannedObjects = new List<string>();
-
-            Time.timeScale = 1f; 
+            if (data == null) data = new SaveData();
+            if (data.budgetUpgrades == null) data.budgetUpgrades = new List<string>();
+            if (data.scannedObjects == null) data.scannedObjects = new List<string>();
+            if (data.levelNames == null) data.levelNames = new List<string>();
+            if (data.levelTimes == null) data.levelTimes = new List<float>();
+            if (data.levelObjects == null) data.levelObjects = new List<int>();
+            Time.timeScale = 1f;
         }
     }
 
     public void SaveLevel(int id)
     {
-      data.currLevel = id;
+        data.currLevel = id;
         SaveGame();
     }
 
     public void LoadLevel()
     {
         id = data.currLevel;
-        Debug.Log(id);
+
         if (id >= 1)
-        {
             SceneManager.LoadSceneAsync(id, LoadSceneMode.Single);
-            LoadGame();
-        }
         else
-        {
             SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
-            LoadGame();
-        }
     }
 
     void ApplySaveData()
     {
         PrefabGun pg = FindFirstObjectByType<PrefabGun>();
-        if (data.hasGun)
-            pg.hasGun = true;
+
         if (pg != null)
         {
-            foreach (string id in data.scannedObjects)
+            if (data.hasGun)
+                pg.hasGun = true;
+
+            foreach (string scannedID in data.scannedObjects)
             {
-                if (int.TryParse(id, out int objectID))
-                {
+                if (int.TryParse(scannedID, out int objectID))
                     pg.RestoreScannedObject(objectID);
-                }
             }
         }
 
-        if (data.dialogueSeen.Count > 0)
-        {
+        if (data.dialogueSeen.Count > 0 && DialogueController.Instance != null)
             DialogueController.Instance.mrGo.SetActive(true);
-        }
 
         CalculateBudget();
-
         ApplyBudgetUpgrades();
         ApplyCheckpoint();
         ApplyDialogueStuff();
@@ -148,6 +152,7 @@ public class SaveManager : MonoBehaviour
     void ApplyBudgetUpgrades()
     {
         BudgetChanger[] upgrades = FindObjectsByType<BudgetChanger>(FindObjectsSortMode.None);
+
         foreach (BudgetChanger upgrade in upgrades)
         {
             SaveID saveID = upgrade.GetComponent<SaveID>();
@@ -160,27 +165,45 @@ public class SaveManager : MonoBehaviour
         }
     }
 
+    public void ApplyCounters()
+    {
+        if (timer != null) timer.SetActive(showTimer);
+
+        if (counter != null) counter.SetActive(showCounter);
+    }
+
+    public void ToggleTimer(bool value)
+    {
+        showTimer = value;
+        PlayerPrefs.SetInt("ShowTimer", value ? 1 : 0);
+        PlayerPrefs.Save();
+        ApplyCounters();
+    }
+
+    public void ToggleCounter(bool value)
+    {
+        showCounter = value;
+        PlayerPrefs.SetInt("ShowCounter", value ? 1 : 0);
+        PlayerPrefs.Save();
+        ApplyCounters();
+    }
+
     void ApplyDialogueStuff()
     {
         DialogueTrigger[] dts = FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None);
+
         foreach (DialogueTrigger dt in dts)
         {
-            string block = dt.GetComponent<DialogueTrigger>().startingBlock;
-
-            if (data.dialogueSeen.Contains(block))
-            {
+            if (data.dialogueSeen.Contains(dt.startingBlock))
                 dt.gameObject.SetActive(false);
-            }
         }
+
         DevlogTrigger[] devts = FindObjectsByType<DevlogTrigger>(FindObjectsSortMode.None);
+
         foreach (DevlogTrigger devt in devts)
         {
-            string block = devt.GetComponent<DevlogTrigger>().startingBlock;
-
-            if (data.devlogsGot.Contains(block))
-            {
+            if (data.devlogsGot.Contains(devt.startingBlock))
                 devt.gameObject.SetActive(false);
-            }
         }
     }
 
@@ -200,11 +223,8 @@ public class SaveManager : MonoBehaviour
                 if (player != null)
                 {
                     player.spawnPos = saveID.transform.position;
-
                     player.rb.position = saveID.transform.position;
                     player.rb.linearVelocity = Vector3.zero;
-
-                    Debug.Log("We load this checkpoint: " + data.lastCheckpoint);
                 }
 
                 return;
@@ -234,17 +254,61 @@ public class SaveManager : MonoBehaviour
 
         SaveGame();
     }
+
     void Update()
     {
-        if (Keyboard.current.deleteKey.wasPressedThisFrame)
+        if (timer != null)
         {
-            ClearSave();
+            levelTimer += Time.deltaTime;
+            TimeSpan time = TimeSpan.FromSeconds(levelTimer);
+
+            timerText.text = string.Format("{0:00}:{1:00}.{2:00}", (int)time.TotalMinutes, time.Seconds, time.Milliseconds / 10);
         }
 
-        if (Keyboard.current.insertKey.wasPressedThisFrame)
+        if (Keyboard.current != null)
         {
-            OpenSaveFolder();
+            if (Keyboard.current.deleteKey.wasPressedThisFrame)
+                ClearSave();
+
+            if (Keyboard.current.insertKey.wasPressedThisFrame)
+                OpenSaveFolder();
         }
+    }
+
+    public void StartLevel()
+    {
+        levelTimer = 0;
+        objectsUse = 0;
+
+        if (counterText != null) 
+            counterText.text = "0";
+    }
+
+    public void AddObjectUsed()
+    {
+        objectsUse++;
+
+        if (counterText != null) 
+            counterText.text = objectsUse.ToString();
+    }
+
+    public void CompleteLevel()
+    {
+        string level = SceneManager.GetActiveScene().name;
+        int index = data.levelNames.IndexOf(level);
+
+        if (index == -1)
+        {
+            data.levelNames.Add(level);
+            data.levelTimes.Add(levelTimer);
+            data.levelObjects.Add(objectsUse);
+        }
+        else if (levelTimer < data.levelTimes[index])
+        {
+            data.levelTimes[index] = levelTimer;
+            data.levelObjects[index] = objectsUse;
+        }
+        SaveGame();
     }
 
     public void ClearSave()

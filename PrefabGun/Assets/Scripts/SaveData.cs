@@ -11,4 +11,7 @@ public class SaveData
     public List<string> dialogueSeen = new List<string>();
     public bool hasGun;
     public int currLevel;
+    public List<string> levelNames = new List<string>();
+    public List<float> levelTimes = new List<float>();
+    public List<int> levelObjects = new List<int>();
 }
