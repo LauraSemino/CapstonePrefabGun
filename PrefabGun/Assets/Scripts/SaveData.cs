@@ -14,4 +14,5 @@ public class SaveData
     public List<string> levelNames = new List<string>();
     public List<float> levelTimes = new List<float>();
     public List<int> levelObjects = new List<int>();
+    public List<int> leastLevelObjects = new List<int>();
 }

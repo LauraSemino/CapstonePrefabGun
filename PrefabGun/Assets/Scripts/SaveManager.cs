@@ -104,8 +104,29 @@ public class SaveManager : MonoBehaviour
             if (data.levelNames == null) data.levelNames = new List<string>();
             if (data.levelTimes == null) data.levelTimes = new List<float>();
             if (data.levelObjects == null) data.levelObjects = new List<int>();
+            if (data.leastLevelObjects == null) data.leastLevelObjects = new List<int>();
             Time.timeScale = 1f;
         }
+    }
+
+    public float GetBestTime(string sceneName)
+    {
+        int index = data.levelNames.IndexOf(sceneName);
+
+        if (index == -1)
+            return -1;
+
+        return data.levelTimes[index];
+    }
+
+    public int GetLeastObjects(string sceneName)
+    {
+        int index = data.levelNames.IndexOf(sceneName);
+
+        if (index == -1 || index >= data.leastLevelObjects.Count)
+            return -1;
+
+        return data.leastLevelObjects[index];
     }
 
     public void SaveLevel(int id)
@@ -139,8 +160,13 @@ public class SaveManager : MonoBehaviour
                     pg.RestoreScannedObject(objectID);
             }
         }
+            if (PlayerPrefs.GetInt("QuickPlay", 0) == 1)
+            {
+                ApplyQuickPlay();
+                return;
+            }
 
-        if (data.dialogueSeen.Count > 0 && DialogueController.Instance != null)
+            if ((data.dialogueSeen.Count > 0 || data.currLevel > 1)  && DialogueController.Instance != null)
             DialogueController.Instance.mrGo.SetActive(true);
 
         CalculateBudget();
@@ -275,6 +301,37 @@ public class SaveManager : MonoBehaviour
         }
     }
 
+    void ApplyQuickPlay()
+    {
+        PrefabGun pg = FindFirstObjectByType<PrefabGun>();
+
+        if (pg != null)
+        {
+            pg.hasGun = true;
+
+            pg.savedIDs.Clear();
+            pg.savedObjects.Clear();
+
+
+            string[] objectIDs = PlayerPrefs.GetString("QuickPlayObjects", "").Split(',');
+
+            foreach (string id in objectIDs)
+            {
+                if (int.TryParse(id, out int objectID)) pg.RestoreScannedObject(objectID);
+            }
+            pg.UpdateDisplay();
+        }
+        data.lastCheckpoint = "";
+        data.devlogsGot.Clear();
+        data.budgetUpgrades.Clear();
+        data.dialogueSeen.Clear();
+        StartLevel();
+
+        PlayerPrefs.SetInt("QuickPlay", 0);
+        PlayerPrefs.Save();
+    }
+
+
     public void StartLevel()
     {
         levelTimer = 0;
@@ -302,14 +359,25 @@ public class SaveManager : MonoBehaviour
             data.levelNames.Add(level);
             data.levelTimes.Add(levelTimer);
             data.levelObjects.Add(objectsUse);
+            data.leastLevelObjects.Add(objectsUse);
         }
-        else if (levelTimer < data.levelTimes[index])
+        else
         {
-            data.levelTimes[index] = levelTimer;
-            data.levelObjects[index] = objectsUse;
+            if (levelTimer < data.levelTimes[index])
+            {
+                data.levelTimes[index] = levelTimer;
+                data.levelObjects[index] = objectsUse;
+            }
+
+            if (objectsUse < data.leastLevelObjects[index])
+                data.leastLevelObjects[index] = objectsUse;
         }
+
         SaveGame();
     }
+
+
+
 
     public void ClearSave()
     {
