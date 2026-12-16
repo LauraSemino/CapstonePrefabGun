@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class BudgetChanger : MonoBehaviour
 {
     public enum BudgetMode { Set, Add }

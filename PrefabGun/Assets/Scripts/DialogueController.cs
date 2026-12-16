@@ -1,4 +1,3 @@
-
 using Newtonsoft.Json.Linq;
 using Patterkit.Patterplay;
 using System.Collections;

@@ -968,7 +968,7 @@ public class PrefabGun : MonoBehaviour
     }
 
     // Update the prefab gun's UI
-    void UpdateDisplay()
+    public void UpdateDisplay()
     {
         displayIndex.text = savedObjects.Count == 0 ? "0/0" : curObjIndex + 1 + "/" + savedObjects.Count;
         if (displayedObject != null)
