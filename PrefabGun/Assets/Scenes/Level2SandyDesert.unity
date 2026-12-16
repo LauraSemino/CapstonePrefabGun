@@ -44645,6 +44645,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1458631708}
     m_Modifications:
+    - target: {fileID: 177154647666912664, guid: cdb085b5ff9c9cb40b43c78b5176605a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -4207443722817456029, guid: 1f62cac519acc0440bb3c46c6838f3dd, type: 3}
     - target: {fileID: 2966944314356275684, guid: cdb085b5ff9c9cb40b43c78b5176605a, type: 3}
       propertyPath: m_Name
       value: Level2BuildingLeft
@@ -44688,6 +44692,14 @@ PrefabInstance:
     - target: {fileID: 3710239471024631170, guid: cdb085b5ff9c9cb40b43c78b5176605a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102553135376402740, guid: cdb085b5ff9c9cb40b43c78b5176605a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -4207443722817456029, guid: 1f62cac519acc0440bb3c46c6838f3dd, type: 3}
+    - target: {fileID: 5159812090108330702, guid: cdb085b5ff9c9cb40b43c78b5176605a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.3125
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
