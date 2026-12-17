@@ -24,6 +24,7 @@ public class SaveManager : MonoBehaviour
     public GameObject timer;
     public TextMeshProUGUI timerText;
     public GameObject counter;
+    public GameObject demomode;
     [SerializeField] private TextMeshProUGUI counterText;
 
 
@@ -317,8 +318,12 @@ public class SaveManager : MonoBehaviour
 
             if (Keyboard.current.semicolonKey.wasPressedThisFrame)
             {
-                startReset = !startReset;
-                Debug.Log(startReset);
+                if(demomode != null)
+                {
+                    startReset = !startReset;
+                    demomode.SetActive(startReset);
+                    Debug.Log(startReset);
+                }
             }
         }
     }
