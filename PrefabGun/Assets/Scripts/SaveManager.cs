@@ -14,7 +14,7 @@ public class SaveManager : MonoBehaviour
     SaveData data = new SaveData();
     string savePath;
     private int id;
-
+    public bool startReset;
     public float levelTimer;
     public int objectsUse;
 
@@ -36,7 +36,9 @@ public class SaveManager : MonoBehaviour
         }
 
         Instance = this;
+
         savePath = Application.persistentDataPath + "/save.json";
+
 
         LoadGame();
         showTimer = PlayerPrefs.GetInt("ShowTimer", 0) == 1;
@@ -139,11 +141,24 @@ public class SaveManager : MonoBehaviour
     public void LoadLevel()
     {
         id = data.currLevel;
-
-        if (id >= 1)
-            SceneManager.LoadSceneAsync(id, LoadSceneMode.Single);
-        else
+        if (startReset)
+        {
             SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+            if (File.Exists(savePath))
+            {
+                File.Delete(savePath);
+                data = new SaveData();
+
+                Debug.Log("Save file deleted!");
+            }
+        }
+        else if (!startReset)
+        {
+            if (id >= 1)
+                SceneManager.LoadSceneAsync(id, LoadSceneMode.Single);
+            else
+                SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+        }
     }
 
     void ApplySaveData()
@@ -299,6 +314,12 @@ public class SaveManager : MonoBehaviour
 
             if (Keyboard.current.insertKey.wasPressedThisFrame)
                 OpenSaveFolder();
+
+            if (Keyboard.current.semicolonKey.wasPressedThisFrame)
+            {
+                startReset = !startReset;
+                Debug.Log(startReset);
+            }
         }
     }
 
