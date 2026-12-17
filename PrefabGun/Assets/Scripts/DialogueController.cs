@@ -89,7 +89,8 @@ public class DialogueController : MonoBehaviour
                     characterImage.localScale = Vector3.one;
                 }
             }
-            else if (currRunner != null){
+            else if (currRunner != null && !autoAdvance)
+            {
                 currRunner.Next();
             }
             {
