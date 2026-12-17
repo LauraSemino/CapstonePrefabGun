@@ -711,7 +711,7 @@ public class PrefabGun : MonoBehaviour
     {
         if (!hasGun) { return; }
         if (DeleteMenuManager.IsOpen) return;
-        if (context.started)
+        if (context.started && !DialogueController.Instance.diaPanel.activeSelf)
         {
             NextObject();
         }
@@ -722,7 +722,7 @@ public class PrefabGun : MonoBehaviour
     {
         if (!hasGun) { return; }
         if (DeleteMenuManager.IsOpen) return;
-        if (context.started)
+        if (context.started && !DialogueController.Instance.diaPanel.activeSelf)
         {
             PreviousObject();
         }
