@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using Newtonsoft.Json.Linq;
 using Patterkit.Patterplay;
 using System.Collections;
@@ -102,6 +103,7 @@ public class DialogueController : MonoBehaviour
 
     public void StartDia(PatterBundleAsset bundle, string scene, string block, bool auto)
     {
+        showChoices.SetActive(false);
         if (currRunner != null)
             EndDia();
         autoAdvance = auto;

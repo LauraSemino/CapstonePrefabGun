@@ -15,6 +15,7 @@ public class QuickMenu : MonoBehaviour
         public TMP_Text leastObjectsText;
         public Button button;
         public GameObject[] startingObjects;
+        public bool hasGun;
     }
 
     public GameObject menuPanel;
@@ -64,6 +65,7 @@ public class QuickMenu : MonoBehaviour
 
         PlayerPrefs.SetInt("QuickPlay", 1);
         PlayerPrefs.SetString("QuickPlayObjects", objectIDs);
+        PlayerPrefs.SetInt("HasGun", levels[index].hasGun ? 1 : 0);
         PlayerPrefs.Save();
 
         SceneManager.LoadScene(levels[index].sceneName);
