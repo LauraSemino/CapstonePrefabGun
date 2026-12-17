@@ -50,6 +50,7 @@ public class SaveManager : MonoBehaviour
     {
         ApplySaveData();
         ApplyCounters();
+        demomode.SetActive(startReset);
     }
 
     public void CollectBudgetUpgrade(string id)
