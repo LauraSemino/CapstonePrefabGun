@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -167,7 +168,7 @@ public class SaveManager : MonoBehaviour
             }
 
             if ((data.dialogueSeen.Count > 0 || data.currLevel > 1)  && DialogueController.Instance != null)
-            DialogueController.Instance.mrGo.SetActive(true);
+               DialogueController.Instance.mrGo.SetActive(true);
 
         CalculateBudget();
         ApplyBudgetUpgrades();
@@ -307,12 +308,13 @@ public class SaveManager : MonoBehaviour
 
         if (pg != null)
         {
-            pg.hasGun = true;
-
+            pg.hasGun = PlayerPrefs.GetInt("HasGun") == 1;
+            if(PlayerPrefs.GetInt("HasGun") == 1)
+            {
+                DialogueController.Instance.mrGo.SetActive(true);
+            }
             pg.savedIDs.Clear();
             pg.savedObjects.Clear();
-
-
             string[] objectIDs = PlayerPrefs.GetString("QuickPlayObjects", "").Split(',');
 
             foreach (string id in objectIDs)
@@ -322,11 +324,12 @@ public class SaveManager : MonoBehaviour
             pg.UpdateDisplay();
         }
         data.lastCheckpoint = "";
+        data.hasGun = false;
         data.devlogsGot.Clear();
         data.budgetUpgrades.Clear();
         data.dialogueSeen.Clear();
-        StartLevel();
 
+        StartLevel();
         PlayerPrefs.SetInt("QuickPlay", 0);
         PlayerPrefs.Save();
     }

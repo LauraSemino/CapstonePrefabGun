@@ -6144,6 +6144,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5643591006055324216}
     m_Modifications:
+    - target: {fileID: 191568644549629005, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
+      propertyPath: speedrunToggle
+      value: 
+      objectReference: {fileID: 272497731642940040}
+    - target: {fileID: 191568644549629005, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
+      propertyPath: blockCountToggle
+      value: 
+      objectReference: {fileID: 4966441642465486707}
+    - target: {fileID: 191568644549629005, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
+      propertyPath: fullscreenToggle
+      value: 
+      objectReference: {fileID: 8960601284287826372}
     - target: {fileID: 369378757535365864, guid: 1563b09fea1ff7b4388c4420e13508c9, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

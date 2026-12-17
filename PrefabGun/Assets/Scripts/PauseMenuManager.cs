@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -11,6 +11,9 @@ public class PauseMenu : MonoBehaviour
     bool isPaused;
     public bool canPause = true;
     public bool inMain;
+    public Toggle fullscreenToggle;
+    public Toggle speedrunToggle;
+    public Toggle blockCountToggle;
     void Start()
     {
         pausePanel.SetActive(false);
@@ -48,6 +51,14 @@ public class PauseMenu : MonoBehaviour
             }
         }
     }
+
+    void UpdateToggleVisuals()
+    {
+        fullscreenToggle.isOn = PlayerPrefs.GetInt("Fullscreen", 1) == 1;
+        blockCountToggle.isOn = PlayerPrefs.GetInt("ShowCounter", 0) == 1;
+        speedrunToggle.isOn = PlayerPrefs.GetInt("ShowTimer", 0) == 1;
+    }
+
 
 
     public void PauseGame()
@@ -92,6 +103,7 @@ public class PauseMenu : MonoBehaviour
     {
         pausePanel.SetActive(false);
         optionsPanel.SetActive(true);
+        UpdateToggleVisuals();
     }
 
     public void BackToPause()

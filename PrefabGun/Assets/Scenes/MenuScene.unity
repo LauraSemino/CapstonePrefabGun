@@ -3347,6 +3347,7 @@ MonoBehaviour:
     leastObjectsText: {fileID: 1677175186}
     button: {fileID: 838007907}
     startingObjects: []
+    hasGun: 0
   - sceneName: Level2SandyDesert
     bestTimeText: {fileID: 1064877826}
     leastObjectsText: {fileID: 606296164}
@@ -3355,6 +3356,7 @@ MonoBehaviour:
     - {fileID: 2513977179908992717, guid: 959a9e998cddcb84699202c461f50659, type: 3}
     - {fileID: 3439884177550257500, guid: 2f0d9e17b3d692b41a36d366aab78cfe, type: 3}
     - {fileID: 3301605764446235081, guid: 8a4013cbb7fd8c946ad44c39494dffba, type: 3}
+    hasGun: 1
   - sceneName: Level3Poolcore
     bestTimeText: {fileID: 336722493}
     leastObjectsText: {fileID: 1178400493}
@@ -3366,6 +3368,7 @@ MonoBehaviour:
     - {fileID: 6064309318200269459, guid: 7caf146aedb96304f87becc7c1a309dc, type: 3}
     - {fileID: 3465726726980502452, guid: fec7406638734494aa0b5b2ed997b926, type: 3}
     - {fileID: 7538722933533684109, guid: a81a4b7c747cae8408ad14620b7da903, type: 3}
+    hasGun: 1
 --- !u!1 &1596372714
 GameObject:
   m_ObjectHideFlags: 0
